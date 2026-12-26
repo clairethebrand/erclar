@@ -1,0 +1,1272 @@
+<!doctype html><html lang="en"><head><style>dialog{max-width:min(92vw,480px);padding:24px;border-radius:16px;border:1px solid #d9deee}dialog::backdrop{background:#131720bb}dialog input{display:block;margin:5px 0 12px;padding:9px;width:100%}#school-sync{display:block;margin:0 auto;padding:6px 18px;max-width:1100px;color:#5039ce}.erclar-schoolbar{background:#131720;padding:10px 20px;color:white;display:flex;align-items:center;justify-content:space-between}.erclar-schoolbar img{width:90px;display:block}.erclar-schoolbar button{background:transparent;color:white;border:1px solid #a59cf0;padding:5px 12px;border-radius:8px}</style><script src="./config.js"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Automation School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout concept: light grey hero pages alternating with deep purple sections, pill buttons, a winding dashed road through the module cards. */
+:root{
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --bg:#F6F6F6; --surface:#FFFFFF; --ink:#141414; --muted:#5F6772;
+  --brand-text:#742194; --accent:#5C44E8; --accent-hot:#4478E2;
+  --grad:linear-gradient(117deg,#4333AC 10%,#5C44E8 56%,#4478E2);
+  --deep:#131720; --deep-2:#242842; --on-deep:#FFFFFF; --on-deep-muted:rgba(255,255,255,.74);
+  --deep-card:rgba(210,169,255,.09); --deep-line:rgba(210,169,255,.28);
+  --cream:#FEFBF5; --footer-ink:#1F0A3D; --line:#E3DFEA; --chip:#F0E6F6; --chip-ink:#4333AC;
+  --grid:rgba(93,0,127,.07); --wm:rgba(93,0,127,.16); --ok:#12A57A; --warn-bg:#FFF6E0; --warn-ink:#6B4A00;
+  --shadow:0 10px 30px rgba(44,0,60,.10);
+  --curr-title:#3B1F7A; --active-bg:#EDE9FE; --active-ink:#4C1D95; --active-bar:#7C3AED; --go:#059669;
+  --nav-ink:#2A2F3A; --nav-open:#281CA5; --nav-active:#5B0A7E; --nav-underline:#211F54; --menu-line:#EFF0F6; --menu-ink:#42307D; --menu-sep:#D5D5D5; --menu-hover-bg:#F2F1FF; --menu-hover-ink:#7F56D9; --muted-ink:#374151; --track:#E5E7EB;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16001C; --surface:#240733; --ink:#F6EEFB; --muted:#B9AAC6;
+    --brand-text:#D9A0FF; --deep:#26003A; --deep-2:#36104B;
+    --cream:#1C0824; --footer-ink:#F6EEFB; --line:#3C1D4E; --chip:#35124B; --chip-ink:#E6C2FF;
+    --grid:rgba(199,125,255,.08); --wm:rgba(199,125,255,.14); --warn-bg:#3A2A08; --warn-ink:#FFD98A;
+    --shadow:0 10px 30px rgba(0,0,0,.35); --curr-title:#E6C2FF; --active-bg:#3A1A5E; --active-ink:#F1D9FF; --active-bar:#C77DFF; --go:#43D6A6; --nav-ink:#F0E6F7; --nav-open:#C9B8FF; --nav-active:#E6C2FF; --nav-underline:#E6C2FF; --menu-line:#3C1D4E; --menu-ink:#D9C8F7; --menu-sep:#3C1D4E; --menu-hover-bg:#35124B; --menu-hover-ink:#E6C2FF; --muted-ink:#D5C6E3; --track:#4A2A5E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16001C; --surface:#240733; --ink:#F6EEFB; --muted:#B9AAC6;
+  --brand-text:#D9A0FF; --deep:#26003A; --deep-2:#36104B;
+  --cream:#1C0824; --footer-ink:#F6EEFB; --line:#3C1D4E; --chip:#35124B; --chip-ink:#E6C2FF;
+  --grid:rgba(199,125,255,.08); --wm:rgba(199,125,255,.14); --warn-bg:#3A2A08; --warn-ink:#FFD98A;
+  --shadow:0 10px 30px rgba(0,0,0,.35); --curr-title:#E6C2FF; --active-bg:#3A1A5E; --active-ink:#F1D9FF; --active-bar:#C77DFF; --go:#43D6A6; --nav-ink:#F0E6F7; --nav-open:#C9B8FF; --nav-active:#E6C2FF; --nav-underline:#E6C2FF; --menu-line:#3C1D4E; --menu-ink:#D9C8F7; --menu-sep:#3C1D4E; --menu-hover-bg:#35124B; --menu-hover-ink:#E6C2FF; --muted-ink:#D5C6E3; --track:#4A2A5E; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font);margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:20px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-hot)}
+.accent{color:var(--brand-text)}
+.deep .accent{color:var(--accent)}
+
+/* Buttons */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:48px;padding:11px 28px;font-size:15px;font-weight:600;color:#fff;background:var(--grad);text-decoration:none;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease}
+.pill:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(120,20,170,.35)}
+.pill.lg{padding:15px 36px;font-size:16px}
+.pill.white{background:#fff;color:#1b0626}
+.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.pill[disabled]{opacity:.5;cursor:not-allowed}
+
+/* Header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--brand-text);font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
+.logo svg{flex:none}
+.logo small{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.nav{display:flex;align-items:center;gap:6px}
+.nav-group{position:relative}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;border-bottom:2px solid transparent;padding:10px 15px;font-size:16.5px;font-weight:500;color:var(--nav-ink)}
+.nav-btn::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.nav-group.open .nav-btn{color:var(--nav-open)}
+.nav-group.open .nav-btn::after{transform:rotate(-135deg) translateY(-1px)}
+.nav-btn[aria-current="page"]{color:var(--nav-active);border-bottom-color:var(--nav-underline);font-weight:600}
+.menu{position:absolute;left:0;top:calc(100% + 8px);width:200px;background:var(--surface);border:.8px solid var(--menu-line);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:0;display:none;z-index:1000;overflow:hidden}
+.nav-group.open .menu{display:block}
+.menu a{display:flex;align-items:center;min-height:48px;padding:12px 24px;font-size:13px;font-weight:700;color:var(--menu-ink);text-decoration:none;border-bottom:.8px solid var(--menu-sep);transition:all .2s}
+.menu a:last-child{border-bottom:0}
+.menu a:hover,.menu a:focus-visible{background:var(--menu-hover-bg);color:var(--menu-hover-ink);padding-left:26px}
+.head-cta{display:flex;gap:10px;align-items:center}
+.uchip{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:16px;font-weight:500;color:var(--nav-ink)}
+.uav{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center}
+.uav svg{width:22px;height:22px}
+.burger{display:none;background:none;border:1.5px solid var(--line);border-radius:12px;width:44px;height:44px;color:var(--ink)}
+@media (max-width:900px){
+  .burger{display:inline-flex;align-items:center;justify-content:center}
+  .head-cta .pill.hide-sm,.uchip .uname{display:none}
+  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 20px 16px;display:none}
+  .nav.open{display:flex}
+  .nav-group .menu{position:static;display:block;border:0;box-shadow:none;padding:0 0 0 12px;background:none;width:auto}
+  .nav-btn{width:100%;justify-content:space-between}
+  .nav-btn::after{display:none}
+}
+
+/* Hero */
+.hero{position:relative;text-align:center;padding-block:56px 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:77px 77px;-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 35%,#000 20%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:800;line-height:1.05;letter-spacing:-.035em;max-width:900px;margin:0 auto 22px}
+.hero .lede{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:720px;margin:0 auto 34px}
+.stats{display:flex;justify-content:center;gap:clamp(28px,6vw,72px);flex-wrap:wrap;margin-bottom:34px}
+.stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:20px;color:var(--ink);font-weight:500}
+.tools-row{text-align:center;padding-block:8px 64px}
+.tools-row p{color:var(--muted);font-size:17px;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.tchip{padding:10px 22px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:17px;letter-spacing:-.01em}
+
+/* Deep sections */
+.deep{background:var(--deep);color:var(--on-deep);position:relative;overflow:hidden}
+.deep h2{font-size:clamp(30px,4.6vw,46px);font-weight:700;line-height:1.15}
+.swirl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.pillars{padding-block:76px}
+.pillars .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;align-items:center;position:relative}
+.plist{list-style:none;margin:0;padding:0;border-left:4px solid rgba(255,255,255,.18)}
+.plist li{margin:0}
+.plist button{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;margin-left:-4px;padding:14px 20px;font-size:clamp(20px,2.6vw,26px);font-weight:600;color:rgba(255,255,255,.34);transition:color .2s,border-color .2s}
+.plist button:hover{color:rgba(255,255,255,.7)}
+.plist button[aria-pressed="true"]{color:rgba(255,255,255,.92);border-left-color:var(--accent-hot)}
+.pcard{background:var(--deep-card);border-radius:14px;padding:26px;min-height:300px;position:relative}
+.pcard .ico{width:64px;height:64px;color:#E8C5FF;margin-bottom:22px}
+.pcard p{font-size:17px;line-height:1.65}
+.pcard .mods{margin-top:18px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-hot)}
+@media (max-width:820px){.pillars .grid{grid-template-columns:1fr}}
+
+/* Benefits */
+.benefits{background:var(--surface);padding-block:80px}
+.benefits h2{text-align:center;font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.benefits .sub{max-width:760px;margin:22px auto 44px;text-align:center;color:var(--muted);font-size:18px}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px dashed var(--line)}
+.bcard{padding:28px 26px 30px;border-right:1px dashed var(--line)}
+.bcard:last-child{border-right:0}
+.bhead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.bico{width:44px;height:44px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--brand-text);flex:none}
+.bcard h3{font-size:21px;font-weight:600}
+.bcard p{color:var(--muted);font-size:17px}
+@media (max-width:820px){.bgrid{grid-template-columns:1fr}.bcard{border-right:0;border-bottom:1px dashed var(--line)}}
+
+/* Checks */
+.checks{padding-block:80px}
+.checks .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.ccard{background:var(--deep-card);border-radius:14px;padding:24px 22px;font-size:16px;line-height:1.65}
+.ccard b{display:block;font-size:18px;margin-bottom:10px}
+.cnote{margin-top:20px;border:1px dashed var(--deep-line);border-radius:14px;padding:20px 22px;color:var(--on-deep-muted);font-size:16px}
+.cnote b{color:var(--on-deep)}
+@media (max-width:980px){.checks .cgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.checks .cgrid{grid-template-columns:1fr}}
+
+/* Roadmap */
+.roadmap{padding-block:84px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.roadmap h2{font-size:clamp(32px,5vw,50px);font-weight:700;line-height:1.12;margin-bottom:22px}
+.roadmap p{color:var(--muted);font-size:18px;margin-bottom:28px;max-width:520px}
+.road{position:relative;aspect-ratio:1/1.12;max-width:460px;width:100%;margin-inline:auto}
+.road svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:13px;line-height:1.3;box-shadow:var(--shadow);max-width:58%}
+.stop b{display:block;font-size:12px;color:var(--brand-text);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:820px){.rgrid{grid-template-columns:1fr}}
+
+/* CTA band */
+.cta{padding-block:72px;text-align:center}
+.cta h2{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.03em;margin-bottom:18px}
+.cta p{max-width:640px;margin:0 auto 30px;color:var(--on-deep-muted);font-size:18px}
+
+/* Footer */
+.footer{background:var(--cream);color:var(--footer-ink);padding-top:72px;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+.footer h2{font-size:clamp(32px,4.6vw,48px);font-weight:700;line-height:1.12;color:var(--footer-ink)}
+.footer .fp{margin-top:22px;max-width:480px;font-size:17px}
+.footer h4{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:22px}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.footer a{text-decoration:none;font-size:17px;color:var(--footer-ink)}
+.footer a:hover{text-decoration:underline}
+.fine{text-align:center;margin-top:44px;font-size:14px;color:var(--muted);display:grid;gap:6px}
+.wordmark{font-weight:800;letter-spacing:-.06em;line-height:.8;font-size:clamp(30px,8.4vw,128px);color:var(--wm);white-space:nowrap;margin-top:34px;text-align:center;transform:translateY(10%);overflow:hidden}
+@media (max-width:820px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+
+/* Learn page (roadmap) */
+.band .wrap{max-width:1440px;padding-inline:clamp(20px,8vw,120px)}
+.progress-card{width:min(345px,100%);margin:34px auto 10px;background:#1F2937;border:.8px solid #374151;border-radius:14px;padding:18px 22px;box-shadow:0 6px 18px rgba(0,0,0,.25);color:#F9FAFB;position:relative;z-index:2}
+.progress-card .row{display:flex;justify-content:space-between;align-items:baseline}
+.progress-card .lab{font-size:14px;font-weight:600}
+.progress-card .pct{font-size:20px;font-weight:800}
+.track{height:10px;background:rgba(255,255,255,.15);border-radius:99px;margin:12px 0 10px;overflow:hidden}
+.fill{height:100%;background:#E5E7EB;border-radius:99px;transition:width .4s ease}
+.progress-card small{color:rgba(255,255,255,.7);font-size:13px}
+.openall{display:block;margin:6px auto 0;background:none;border:0;color:#E8C5FF;font-size:14px;font-weight:600;text-decoration:underline;position:relative;z-index:2;padding:6px 10px}
+.road-wrap{position:relative;margin-top:36px}
+.road-wrap svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.mgrid{display:grid;grid-template-columns:356px 356px;justify-content:start;column-gap:184px;row-gap:90px;position:relative;z-index:1;padding-block:10px}
+.mcard{width:356px;max-width:100%;background:#3A0D4B;border:.8px solid #4478E2;border-radius:12px;padding:31px 32px;position:relative;display:flex;flex-direction:column;transition:all .2s;min-width:0}
+.mcard:nth-child(even){margin-top:150px}
+.mcard.locked{opacity:.6;filter:grayscale(.3)}
+.mico{width:70px;height:70px;border-radius:12px;background:#280934;padding:11px;display:grid;place-items:center;color:#E8C5FF}
+.mico svg{width:48px;height:48px;stroke-width:1.2}
+.mdiv{height:1px;background:rgba(165,180,252,.22);margin:20px 0 18px}
+.mcard h3{font-size:24px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#fff}
+.mcard ul{margin:8px 0 0;padding:0;list-style:none}
+.mcard li{position:relative;padding-left:16px;font-size:16px;line-height:28px;color:#fff}
+.mcard li::before{content:"\2022";position:absolute;left:0}
+.mact{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+.mbtn{height:44px;border-radius:32px;padding:12px 30px;font-size:14px;font-weight:700;border:0;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.mbtn svg{width:18px;height:18px}
+.mbtn.white{background:#fff;color:#1b0626}
+.mbtn.green{background:#10B981;color:#fff}
+.mbtn.locked{background:#E0E0E0;color:#4b4b55;cursor:default}
+.mbtn:not(.locked):hover{filter:brightness(1.06)}
+.badge-ok{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;background:#10B981;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.badge-ok svg{width:16px;height:16px;stroke-width:2.6}
+.last{margin-top:10px;font-size:12px;color:#fff}
+.mprog{display:grid;gap:6px;font-size:13px;color:rgba(255,255,255,.75);margin-top:12px}
+.mtrack{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.mfill{height:100%;background:#E5E7EB;border-radius:99px}
+@media (max-width:940px){.mgrid{grid-template-columns:minmax(0,1fr);row-gap:44px}.mcard:nth-child(even){margin-top:0}}
+.howto{background:var(--surface);padding-block:76px}
+.howto h2{text-align:center;font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.howto .sub{text-align:center;color:var(--muted);max-width:720px;margin:18px auto 40px;font-size:18px}
+.order{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ocard{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+.ocard .n{width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.ocard h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.ocard p{color:var(--muted);font-size:16.5px}
+.golden{margin-top:22px;background:var(--chip);color:var(--ink);border-radius:18px;padding:22px 26px;font-size:17px}
+.golden b{color:var(--brand-text)}
+@media (max-width:820px){.order{grid-template-columns:1fr}}
+
+/* Module and lesson pages */
+.cpage{padding-block:24px 72px}
+.crumbs{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.back2{background:var(--surface);border:0;border-radius:20px;padding:10px 14px;font-size:15px;font-weight:500;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.crumb-mod{background:none;border:0;padding:0;font-size:20px;font-weight:600;color:var(--nav-active);text-align:left}
+.banner{position:relative;overflow:hidden;border-radius:16px;background:#131720;min-height:360px;display:flex;align-items:flex-end;padding:clamp(24px,4vw,44px);color:#fff}
+.banner .swirl{opacity:.6}
+.banner h1{position:relative;font-size:clamp(34px,6vw,60px);font-weight:800;line-height:1.1;letter-spacing:-.03em;max-width:880px}
+.mbody{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;margin-top:28px;align-items:start}
+.mleft{min-width:0}
+.mleft h2{font-size:24px;font-weight:700;color:var(--ink);margin:0 0 14px;letter-spacing:-.01em}
+.mleft p{font-size:17px;line-height:28px;margin-bottom:12px;color:var(--ink)}
+.learnlist{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:14px}
+.learnlist li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.vbadge{flex:none;width:24px;height:24px;color:var(--brand-text);margin-top:1px}
+.ccard2{background:var(--surface);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.chead{background:var(--cream);padding:16px 24px;font-size:24px;font-weight:700;color:var(--curr-title)}
+.crow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left;background:var(--surface);border:0;border-bottom:1px solid var(--line);padding:14px 24px;min-height:57px;font-size:17px;color:var(--ink)}
+.crow:last-child{border-bottom:0}
+.crow:hover{background:var(--chip)}
+.crow svg{color:var(--brand-text);width:22px;height:22px}
+.dur{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cta2{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin-top:22px;border:0;border-radius:12px;padding:18px 28px;background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#fff;font-size:17px;font-weight:600;box-shadow:0 8px 20px rgba(91,33,182,.35);transition:transform .15s ease,filter .15s ease}
+.cta2:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.cta2 svg{width:22px;height:22px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.pnitem{display:flex;gap:14px;align-items:center;background:none;border:0;text-align:left;color:var(--nav-active);font-size:17px;font-weight:600;padding:0}
+.pnitem.next{justify-content:flex-end;text-align:right}
+.pnitem[disabled]{opacity:.45;cursor:not-allowed}
+.pnitem .thumb{width:120px;flex:none;border-radius:10px}
+.pnitem .thumb svg{width:40%;height:40%}
+.pnitem .ch{font-size:28px;line-height:1}
+.aside2{display:grid;gap:20px;min-width:0}
+.sumcard,.srcs{background:var(--surface);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#131720,#6A0F8F 60%,#5C44E8);color:#E8C5FF;position:relative;overflow:hidden}
+.thumb svg{width:34%;height:34%;stroke-width:1.1}
+.sumbody{padding:20px}
+.lcount{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:16px}
+.lcount .vbadge{margin:0}
+.enroll{width:100%;height:51px;border-radius:100px;border:0;background:var(--grad);color:#fff;font-size:18px;font-weight:500}
+.enroll:hover{filter:brightness(1.06)}
+.srcs{padding:22px}
+.srcs h3,.srcbig h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.srcs p,.srcbig p{font-size:14.5px;line-height:1.55;color:var(--muted);margin-bottom:12px}
+.creator{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.cname{flex:1;font-size:17px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.clinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.clinks a{color:#4A1D6B;display:grid;place-items:center;width:28px;height:28px}
+.clinks a:hover{background:var(--chip);border-radius:8px}
+.clinks a.yt{color:#E02424}
+.clinks svg{width:22px;height:22px}
+.fbwrap h2{font-size:28px;font-weight:600;margin:34px 0 14px}
+.fb{background:var(--surface);border-radius:24px;padding:30px;border:1px solid var(--line)}
+.fb .q{display:block;font-size:18px;font-weight:600;margin:20px 0 10px}
+.fb .q:first-child{margin-top:0}
+.stars{display:flex;gap:6px}
+.stars button{background:none;border:0;padding:0;line-height:0;color:#D6D6DE;cursor:pointer}
+.stars button.on{color:#FFC107}
+.stars svg{width:40px;height:40px}
+.fb textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.fb .submit{display:block;margin:24px 0 0 auto;width:250px;max-width:100%;height:60px;border-radius:30px;border:0;background:var(--grad);color:#fff;font-size:20px;font-weight:600}
+.fb .submit:hover{filter:brightness(1.06)}
+.fbmsg{margin-top:12px;text-align:right;color:var(--go);font-weight:600;font-size:15px;min-height:1.4em}
+.lessonpage{padding-block:24px 70px}
+.lgrid{display:grid;grid-template-columns:clamp(300px,28vw,400px) minmax(0,1fr);gap:34px;align-items:start}
+.curr{position:sticky;top:96px;max-height:calc(100vh - 116px);overflow:auto}
+.curr h2{font-size:24px;font-weight:700;color:var(--curr-title);margin-bottom:14px;letter-spacing:-.01em}
+.clist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.citem{display:grid;grid-template-columns:24px minmax(0,1fr) 22px;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:0;border-left:3px solid transparent;border-bottom:1px solid var(--line);padding:12px 24px 12px 21px;min-height:67px;font-size:14px;line-height:1.45;color:var(--muted-ink);transition:all .2s}
+.clist li:last-child .citem{border-bottom:0}
+.citem svg{width:22px;height:22px;color:var(--brand-text)}
+.citem:hover{background:var(--chip)}
+.citem[aria-current="true"]{background:var(--active-bg);color:var(--active-ink);font-weight:600;font-size:15px;border-left-color:var(--active-bar);padding-left:26px}
+.ck{width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.ck svg{width:13px;height:13px;color:#fff;stroke-width:2.6}
+.lmain{min-width:0}
+.upnext{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:16px 28px 18px;margin-bottom:24px}
+.uprow{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--muted-ink)}
+.uprow .pctg{font-size:14px;font-weight:700;color:var(--go)}
+.ptrack{height:8px;background:var(--track);border-radius:99px;margin:10px 0 14px;overflow:hidden}
+.pfill{height:100%;background:#10B981;border-radius:99px;transition:width .4s ease}
+.upbtn{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
+.upbtn small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.upbtn b{font-size:15px;font-weight:600;line-height:1.4}
+.upbtn svg{color:var(--go);width:24px;height:24px;flex:none}
+.lcard{background:var(--surface);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
+.lcard h1{font-size:clamp(26px,3.6vw,40px);font-weight:800;color:var(--nav-active);line-height:1.15;letter-spacing:-.03em;margin-bottom:22px}
+.player{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/9;max-width:100%;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;padding:clamp(16px,3vw,26px);background:linear-gradient(135deg,#131720 0%,#4333AC 55%,#5C44E8 100%);box-shadow:0 10px 26px rgba(44,0,60,.25)}
+.player::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 75%)}
+.player > *{position:relative}
+.pk{position:absolute;left:clamp(16px,3vw,26px);top:clamp(16px,3vw,26px);padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.16);font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:clamp(64px,10vw,92px);height:clamp(64px,10vw,92px);border-radius:50%;background:#fff;color:#4333AC;display:grid;place-items:center;box-shadow:0 12px 32px rgba(0,0,0,.35);transition:transform .15s ease}
+.player:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+.play svg{width:42%;height:42%;margin-left:6%}
+.ptitle{font-size:clamp(16px,2.4vw,24px);font-weight:700;line-height:1.25;max-width:70%}
+@media (max-width:640px){.player{aspect-ratio:4/3}.play{top:38%;width:60px;height:60px}.ptitle{max-width:100%;font-size:16px}}
+.pwatch{position:absolute;right:clamp(16px,3vw,26px);bottom:clamp(16px,3vw,26px);font-weight:700;font-size:15px;padding:8px 16px;border-radius:99px;background:rgba(0,0,0,.35)}
+.pnote{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.vframe{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox{width:min(920px,94vw);padding:14px;border:0;border-radius:18px;background:#131720;color:#fff}
+.vbox::backdrop{background:rgba(10,0,16,.8)}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.vbar a{color:#fff}
+.vclose{font:inherit;cursor:pointer;border:1px solid #fff;background:none;color:#fff;border-radius:999px;padding:6px 16px}
+.reader{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px;border-radius:16px;background:var(--chip);color:var(--ink);text-decoration:none}
+.reader .rico{width:56px;height:56px;border-radius:14px;background:var(--surface);display:grid;place-items:center;color:var(--brand-text)}
+.reader .rico svg{width:28px;height:28px}
+.reader span.t{flex:1;min-width:180px}
+.reader b{display:block;font-size:18px;overflow-wrap:anywhere}
+.reader small{color:var(--muted);font-size:14.5px}
+.lmeta{margin-top:16px;color:var(--muted);font-size:16px}
+.lnote{margin-top:22px;background:var(--chip);border-radius:16px;padding:18px 20px;font-size:16.5px;color:var(--ink)}
+.lnote b{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-text);margin-bottom:6px}
+.lbody h2{font-size:28px;font-weight:700;margin:26px 0 10px;letter-spacing:-.01em;color:var(--ink)}
+.lbody h2:first-child{margin-top:0}
+.lbody p,.lbody li{font-size:17.5px;line-height:1.75;color:var(--ink)}
+.lbody ul{padding-left:22px;display:grid;gap:8px;margin:0}
+.pjbox{margin-top:12px}
+.pjbox .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pjbox .meta span{font-size:13px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--chip);color:var(--chip-ink)}
+.lact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px;padding-top:22px;border-top:1px dashed var(--line)}
+.donechip{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--go);font-weight:700;font-size:15px}
+.lact .sp{flex:1}
+.srcbig{background:var(--surface);border-radius:20px;border:1px solid var(--line);padding:26px;margin-top:24px}
+.srcbig h2{font-size:clamp(22px,5vw,28px);font-weight:600;line-height:1.2;margin-bottom:10px}
+.srcbig p{font-size:16px}
+.footer.simple{padding:26px 0 44px}
+.fhr{border:0;height:1px;background:var(--line);width:min(420px,70%);margin:0 auto 22px}
+.flinks{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:17px}
+.footer.simple a{color:var(--muted)}
+.arrows{position:absolute;inset:0;pointer-events:none}
+@media (max-width:900px){
+  .lgrid,.mbody{grid-template-columns:minmax(0,1fr)}
+  .curr{position:static;max-height:none;order:2}
+  .lmain{order:1}
+  .ptitle{max-width:100%;padding-bottom:44px}
+  .pn{grid-template-columns:1fr}
+  .pnitem.next{justify-content:flex-start;text-align:left}
+}
+
+/* Inner pages */
+.page-hero{text-align:center;padding-block:56px 44px;position:relative;overflow:hidden}
+.page-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:77px 77px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 15%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 15%,transparent 70%);pointer-events:none}
+.page-hero .wrap{position:relative}
+.page-hero h1{font-size:clamp(36px,6.4vw,64px);font-weight:800;line-height:1.06;letter-spacing:-.035em;max-width:880px;margin:0 auto 18px}
+.page-hero p{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:700px;margin:0 auto}
+.section{padding-block:56px}
+.section.alt{background:var(--surface)}
+.section h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.section .lead{color:var(--muted);font-size:17.5px;max-width:760px;margin-bottom:28px}
+.summary{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-weight:600;font-size:16px}
+.sum b{color:var(--brand-text)}
+
+.weeks{display:grid;gap:18px;position:relative}
+.week{display:grid;grid-template-columns:64px 1fr;gap:18px}
+.wnum{width:56px;height:56px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;position:relative;z-index:1}
+.wnum small{display:block;font-size:10px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;margin-bottom:-4px}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;min-width:0}
+.wcard.done{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.whead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.whead h3{font-size:22px;font-weight:700}
+.time{background:var(--chip);color:var(--chip-ink);font-weight:800;border-radius:999px;padding:5px 14px;font-size:14px}
+.wcols{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.wcols h4{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-text);margin-bottom:8px}
+.check-line{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.check-line div{font-size:15.5px}
+.check-line b{color:var(--brand-text)}
+.tgl{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;cursor:pointer;user-select:none}
+.tgl input{width:22px;height:22px;accent-color:#7a1fb0}
+@media (max-width:760px){.week{grid-template-columns:1fr}.wnum{width:48px;height:48px}.wcols{grid-template-columns:1fr}}
+
+.notice{background:var(--warn-bg);color:var(--warn-ink);border-radius:18px;padding:20px 24px;margin-bottom:26px;font-size:16.5px}
+.notice b{display:block;margin-bottom:4px}
+.pgrid{display:grid;gap:14px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:16px;min-width:0}
+.proj.done{border-color:var(--ok)}
+.proj h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.proj .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.proj .meta span{font-size:13px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--chip);color:var(--chip-ink)}
+.proj input{width:24px;height:24px;margin-top:3px;accent-color:#7a1fb0}
+.pass{background:var(--deep);color:#fff;border-radius:22px;padding:28px;margin-top:26px}
+.pass h3{font-size:24px;margin-bottom:14px}
+.pass ul{margin:0;padding-left:22px;display:grid;gap:8px;font-size:17px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.box h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.box ul{margin:0;padding-left:20px;display:grid;gap:9px;font-size:16.5px;color:var(--ink)}
+.box p{font-size:16.5px;color:var(--muted)}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15.5px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-text);background:var(--bg)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.src{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.src a{background:var(--chip);color:var(--chip-ink);padding:9px 18px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px}
+.src a:hover{filter:brightness(.96)}
+/* Certificate */
+.certbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:11px 16px;border-radius:99px;background:var(--grad);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:0;width:100%;cursor:pointer}
+.certbtn svg{width:16px;height:16px}
+.certbtn.locked{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);cursor:not-allowed}
+.cert-page{padding:48px 0 96px}
+.cwrap{max-width:980px}
+.cert-h{font-size:clamp(28px,4.6vw,44px);font-weight:800;color:var(--brand-text);margin-bottom:24px;line-height:1.1}
+.cbox{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);margin-top:24px}
+.cbox h1{font-size:clamp(28px,4.6vw,40px);font-weight:800;color:var(--brand-text);line-height:1.1}
+.cbox h2{font-size:22px;font-weight:700;margin-bottom:8px}
+.csub{font-size:16.5px;line-height:1.6;color:var(--muted);margin:12px 0 18px;max-width:640px}
+.cbox label{display:block;font-size:16px;font-weight:600;margin:18px 0 8px}
+.cinput{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
+.cinput:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chint{font-size:14px;color:var(--muted);margin:8px 0 14px;line-height:1.5}
+.cerr{min-height:20px;font-size:14.5px;font-weight:600;color:#B42318;margin:6px 0 10px}
+.cinline{display:flex;gap:10px;align-items:stretch}
+.cinline .cinput{flex:1;min-width:0}
+.cacts{display:flex;flex-wrap:wrap;gap:12px}
+.pill[disabled]{opacity:.5;cursor:not-allowed}
+.clock{width:56px;height:56px;border-radius:16px;background:var(--chip);color:var(--chip-ink);display:grid;place-items:center;margin-bottom:16px}
+.clock svg{width:26px;height:26px}
+.ctrack{height:10px;border-radius:99px;background:var(--track);overflow:hidden;margin:6px 0 26px;max-width:520px}
+.cfill{height:100%;background:var(--grad);border-radius:99px}
+.cleft{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px}
+.cleft li{font-size:15.5px;color:var(--muted)}
+.cleft a{color:var(--brand-text);font-weight:600}
+.cstage{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#FEFBF5}
+.cimg{display:block;width:100%;height:auto;aspect-ratio:1600/1131;background:#FEFBF5}
+.cimg.blur{filter:blur(1.5px)}
+.cbadge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(44,0,60,.82);color:#fff;display:grid;place-items:center}
+.cbadge svg{width:34px;height:34px}
+.linkbtn{background:none;border:0;padding:0;margin-top:18px;font:inherit;font-size:14.5px;font-weight:600;color:var(--brand-text);text-decoration:underline;cursor:pointer}
+.unlock .pill{margin-top:4px}
+@media (max-width:560px){.cinline{flex-direction:column}.cbadge{width:58px;height:58px}.cbadge svg{width:26px;height:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="erclar-schoolbar"><a href="../" aria-label="Erclar home"><img alt="Erclar" src="data:image/png;base64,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"></a><button type="button" id="school-account">Sign in</button></div><div id="school-sync" role="status"></div><div id="app"></div>
+
+<script>
+const DATA = {"modules": [{"id": "1", "title": "Meet n8n and ship your first workflow", "goal": "Understand triggers, actions, nodes and executions, then build and run a real workflow.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=4BVTkqbn_tY\">n8n Beginner Course (1/9): Introduction to Automation<\/a> 12:48 · official n8n channel<\/p>\n<p>Live check: 878,043 views, 11,693 likes, public, no subscription needed. The whole 9-part playlist has about 1.48M views.<\/p>\n<p>Full playlist: <a href=\"https://www.youtube.com/playlist?list=PLlET0GsrLUL59YbxstZE71WszP3pVnZfI\">n8n Beginner course (official)<\/a><\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=ZbIVOy_GPyQ\">N8N Full Tutorial: Building AI Agents for Beginners (AI Foundations)<\/a> 31:43 · 419,889 views, 9,825 likes (live check)<\/p><\/li>\n<li><p><a href=\"https://learn.n8n.io/\">n8n Academy: free hands-on courses, quizzes and badges<\/a> start with the Quickstart or Essentials course<\/p><\/li>\n<\/ul>", "free_access": "All free to watch. n8n Cloud has a free trial; the self-hosted Community Edition is free (Module 9).", "practice": "Practice project P1 (form to Google Sheets to email).", "lessons": [{"group": "best", "title": "n8n Beginner Course (1/9): Introduction to Automation", "href": "https://www.youtube.com/watch?v=4BVTkqbn_tY", "meta": "12:48 · official n8n channel", "prefix": "", "note": "Live check: 878,043 views, 11,693 likes, public, no subscription needed. The whole 9-part playlist has about 1.48M views.", "creator": "n8n (official)"}, {"group": "best", "title": "n8n Beginner course (official)", "href": "https://www.youtube.com/playlist?list=PLlET0GsrLUL59YbxstZE71WszP3pVnZfI", "meta": "", "prefix": "Full playlist", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "N8N Full Tutorial: Building AI Agents for Beginners (AI Foundations)", "href": "https://www.youtube.com/watch?v=ZbIVOy_GPyQ", "meta": "31:43 · 419,889 views, 9,825 likes (live check)", "prefix": "", "note": "", "creator": "AI Foundations"}, {"group": "backup", "title": "n8n Academy: free hands-on courses, quizzes and badges", "href": "https://learn.n8n.io/", "meta": "start with the Quickstart or Essentials course", "prefix": "", "note": "", "creator": "n8n Academy"}], "goal_text": "Understand triggers, actions, nodes and executions, then build and run a real workflow.", "free_text": "All free to watch. n8n Cloud has a free trial; the self-hosted Community Edition is free (Module 9).", "practice_text": "Practice project P1 (form to Google Sheets to email).", "projects": [1], "topics": ["Triggers, actions and nodes", "Executions and running a real workflow", "Project P1: form to Sheets to email"]}, {"id": "2", "title": "APIs, webhooks and JSON", "goal": "Know what an HTTP request is (URL, method, headers, body), what status codes mean, and how webhooks differ from polling.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=y_cpFMF1pzk\">n8n Beginner Course (2/9): Introduction to APIs and Webhooks<\/a> 15:29 · official<\/p>\n<p>Live check: 361,695 views, 5,253 likes. I read the transcript: it explains APIs with a restaurant-waiter analogy and webhooks as a doorbell, so it suits true beginners.<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=rCPXBkeBWCQ\">Beginner Course (3/9): What are nodes?<\/a> 13:19 · 272K views<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=2YfWuNziPE4\">Beginner Course (4/9): How does n8n handle data?<\/a> 15:31 · 201K views<\/p><\/li>\n<\/ul>", "free_access": "All free, public YouTube videos.", "practice": "Call a free public API with the HTTP Request node; build a webhook that receives a POST (Project P2).", "lessons": [{"group": "best", "title": "n8n Beginner Course (2/9): Introduction to APIs and Webhooks", "href": "https://www.youtube.com/watch?v=y_cpFMF1pzk", "meta": "15:29 · official", "prefix": "", "note": "Live check: 361,695 views, 5,253 likes. We read the transcript: it explains APIs with a restaurant-waiter analogy and webhooks as a doorbell, so it suits true beginners.", "creator": "n8n (official)"}, {"group": "backup", "title": "Beginner Course (3/9): What are nodes?", "href": "https://www.youtube.com/watch?v=rCPXBkeBWCQ", "meta": "13:19 · 272K views", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Beginner Course (4/9): How does n8n handle data?", "href": "https://www.youtube.com/watch?v=2YfWuNziPE4", "meta": "15:31 · 201K views", "prefix": "", "note": "", "creator": "n8n (official)"}], "goal_text": "Know what an HTTP request is (URL, method, headers, body), what status codes mean, and how webhooks differ from polling.", "free_text": "All free, public YouTube videos.", "practice_text": "Call a free public API with the HTTP Request node; build a webhook that receives a POST (Project P2).", "projects": [2], "topics": ["HTTP requests, headers and status codes", "Webhooks versus polling", "Reading JSON data"]}, {"id": "3", "title": "Core logic and data handling", "goal": "Use IF, Switch, Merge, Edit Fields, Aggregate, expressions and the Code node with confidence.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=kkrA7tGHYNo\">n8n Beginner Course (5/9): Core workflow concepts<\/a> 13:37 · official · 154K views<\/p>\n<p><a href=\"https://www.youtube.com/watch?v=Rmi-ckbMOQE\">n8n Beginner Course (6/9): Useful nodes in n8n<\/a> 16:22 · official · 143K views<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=LGqaSsSLz68\">Complete n8n Masterclass, updated for 2026 (CampusX)<\/a> 3:48:15 · about 176K views, 4.4K likes (YouTube API via Developer Educators)<\/p><\/li>\n<\/ul>", "free_access": "All free, public YouTube videos.", "practice": "Project P2: lead router (webhook, IF/Switch, Sheets, Slack or email).", "lessons": [{"group": "best", "title": "n8n Beginner Course (5/9): Core workflow concepts", "href": "https://www.youtube.com/watch?v=kkrA7tGHYNo", "meta": "13:37 · official · 154K views", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "best", "title": "n8n Beginner Course (6/9): Useful nodes in n8n", "href": "https://www.youtube.com/watch?v=Rmi-ckbMOQE", "meta": "16:22 · official · 143K views", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Complete n8n Masterclass, updated for 2026 (CampusX)", "href": "https://www.youtube.com/watch?v=LGqaSsSLz68", "meta": "3:48:15 · about 176K views, 4.4K likes (YouTube API via Developer Educators)", "prefix": "", "note": "", "creator": "CampusX"}], "goal_text": "Use IF, Switch, Merge, Edit Fields, Aggregate, expressions and the Code node with confidence.", "free_text": "All free, public YouTube videos.", "practice_text": "Project P2: lead router (webhook, IF/Switch, Sheets, Slack or email).", "projects": [2], "topics": ["IF, Switch and Merge", "Edit Fields, Aggregate and expressions", "The Code node"]}, {"id": "4", "title": "Reliability: error handling and debugging", "goal": "Build workflows that tell you when they break, and learn to debug with execution logs and pinned data.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=XEUVl3bbMhI\">n8n Beginner Course (7/9): Error handling<\/a> 15:23 · official · 107K views<\/p>\n<p><a href=\"https://www.youtube.com/watch?v=Gxe_RfCRH-o\">n8n Beginner Course (8/9): Debugging<\/a> 16:10 · official · 82K views<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=pI0W-0Qcwmo\">Beginner Course (9/9): Collaboration<\/a> 11:28<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=TFTLMQLozCI\">Advanced Course (1/8): Working with complex data flows<\/a> 16:38 · 137K views<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=zcNB8L4_9mA\">Advanced Course (3/8): Pinning and editing output data<\/a> 7:08<\/p><\/li>\n<li><p><a href=\"https://community.n8n.io/t/how-to-set-up-an-error-workflow-in-n8n-before-production-fails/293914\">Community guide: set up an Error Workflow before production fails<\/a> written<\/p><\/li>\n<\/ul>", "free_access": "All free.", "practice": "Project P3: a global error workflow that alerts you in Slack or email.", "lessons": [{"group": "best", "title": "n8n Beginner Course (7/9): Error handling", "href": "https://www.youtube.com/watch?v=XEUVl3bbMhI", "meta": "15:23 · official · 107K views", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "best", "title": "n8n Beginner Course (8/9): Debugging", "href": "https://www.youtube.com/watch?v=Gxe_RfCRH-o", "meta": "16:10 · official · 82K views", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Beginner Course (9/9): Collaboration", "href": "https://www.youtube.com/watch?v=pI0W-0Qcwmo", "meta": "11:28", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Advanced Course (1/8): Working with complex data flows", "href": "https://www.youtube.com/watch?v=TFTLMQLozCI", "meta": "16:38 · 137K views", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Advanced Course (3/8): Pinning and editing output data", "href": "https://www.youtube.com/watch?v=zcNB8L4_9mA", "meta": "7:08", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Community guide: set up an Error Workflow before production fails", "href": "https://community.n8n.io/t/how-to-set-up-an-error-workflow-in-n8n-before-production-fails/293914", "meta": "written", "prefix": "", "note": "", "creator": "n8n community"}], "goal_text": "Build workflows that tell you when they break, and learn to debug with execution logs and pinned data.", "free_text": "All free.", "practice_text": "Project P3: a global error workflow that alerts you in Slack or email.", "projects": [3], "topics": ["Error workflows that alert you", "Debugging with execution logs", "Pinned data"]}, {"id": "5", "title": "Advanced patterns: sub-workflows, files, enterprise features", "goal": "Split big automations into reusable pieces, handle files, and understand team features.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=xr05Ie_Hkyg\">n8n Advanced Course (4/8): Subworkflows<\/a> 7:34 · official · 58K views<\/p>\n<p>Take the whole official Advanced playlist in order (8 lessons, about 183K total views):<\/p>\n<p><a href=\"https://www.youtube.com/playlist?list=PLlET0GsrLUL5bxmx5c1H1Ms_OtOPYZIEG\">n8n Advanced course (official playlist)<\/a><\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=JM4jqYs4Fxo\">Advanced (2/8): Advanced technical nodes<\/a> 16:46<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=77Ewdaby47M\">Advanced (5/8): Error workflows<\/a> 7:50<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=wOKLEfeJLVE\">Advanced (6/8): Build a full example<\/a> 14:11<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=2RAZYNigqOY\">Advanced (7/8): Handling files<\/a> 6:42 · 64K views<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=fXEubzmVJ_E\">Advanced (8/8): Enterprise features<\/a> 12:08<\/p><\/li>\n<\/ul>", "free_access": "All free.", "practice": "Refactor Project P2 into a parent workflow plus a sub-workflow; add the backup workflows (P4).", "lessons": [{"group": "best", "title": "n8n Advanced Course (4/8): Subworkflows", "href": "https://www.youtube.com/watch?v=xr05Ie_Hkyg", "meta": "7:34 · official · 58K views", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "best", "title": "n8n Advanced course (official playlist)", "href": "https://www.youtube.com/playlist?list=PLlET0GsrLUL5bxmx5c1H1Ms_OtOPYZIEG", "meta": "", "prefix": "", "note": "Take the whole official Advanced playlist in order (8 lessons, about 183K total views):", "creator": "n8n (official)"}, {"group": "backup", "title": "Advanced (2/8): Advanced technical nodes", "href": "https://www.youtube.com/watch?v=JM4jqYs4Fxo", "meta": "16:46", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Advanced (5/8): Error workflows", "href": "https://www.youtube.com/watch?v=77Ewdaby47M", "meta": "7:50", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Advanced (6/8): Build a full example", "href": "https://www.youtube.com/watch?v=wOKLEfeJLVE", "meta": "14:11", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Advanced (7/8): Handling files", "href": "https://www.youtube.com/watch?v=2RAZYNigqOY", "meta": "6:42 · 64K views", "prefix": "", "note": "", "creator": "n8n (official)"}, {"group": "backup", "title": "Advanced (8/8): Enterprise features", "href": "https://www.youtube.com/watch?v=fXEubzmVJ_E", "meta": "12:08", "prefix": "", "note": "", "creator": "n8n (official)"}], "goal_text": "Split big automations into reusable pieces, handle files, and understand team features.", "free_text": "All free.", "practice_text": "Refactor Project P2 into a parent workflow plus a sub-workflow; add the backup workflows (P4).", "projects": [2, 4], "topics": ["Sub-workflows", "Handling files", "Team and enterprise features"]}, {"id": "6", "title": "Make.com", "goal": "Build scenarios with routers, iterators, aggregators and error handlers; know when Make beats n8n.", "best_pick": "<p><a href=\"https://academy.make.com/bundles/make-basics\">Make Academy: Make Basics learning path<\/a> about 3 hours · free · official badge<\/p>\n<p>Official, structured and free. Follow with the Iterators and Array Aggregators course (the hardest part of Make):<\/p>\n<p><a href=\"https://academy.make.com/courses/IntermediateC01\">Make Academy: Iterators and Array Aggregators<\/a><\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=1yHbB8N4l1c\">Make.com Masterclass: Build AI Agents Without Coding (CampusX)<\/a> 3:07:33 · 49,795 views, 1,301 likes (live check); a free Make account is enough<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=Gp-jRn86E8g\">How to Use Iterators and Aggregators in Make (AI Automators)<\/a> 14:32 · short and focused<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=7hXbsDgWXtM\">Make.com Resume Error Handler<\/a> 3:30<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=t-cr1UyTGWs\">Make.com Break Error Handler<\/a> 3:13<\/p><\/li>\n<\/ul>", "free_access": "Make Academy is free. Make has a free plan with limited operations; the CampusX video confirms a free account is enough to follow along.", "practice": "Rebuild P1 in Make, then add a Router and an Iterator.", "lessons": [{"group": "best", "title": "Make Academy: Make Basics learning path", "href": "https://academy.make.com/bundles/make-basics", "meta": "about 3 hours · free · official badge", "prefix": "", "note": "", "creator": "Make Academy"}, {"group": "best", "title": "Make Academy: Iterators and Array Aggregators", "href": "https://academy.make.com/courses/IntermediateC01", "meta": "", "prefix": "", "note": "Official, structured and free. Follow with the Iterators and Array Aggregators course (the hardest part of Make):", "creator": "Make Academy"}, {"group": "backup", "title": "Make.com Masterclass: Build AI Agents Without Coding (CampusX)", "href": "https://www.youtube.com/watch?v=1yHbB8N4l1c", "meta": "3:07:33 · 49,795 views, 1,301 likes (live check); a free Make account is enough", "prefix": "", "note": "", "creator": "CampusX"}, {"group": "backup", "title": "How to Use Iterators and Aggregators in Make (AI Automators)", "href": "https://www.youtube.com/watch?v=Gp-jRn86E8g", "meta": "14:32 · short and focused", "prefix": "", "note": "", "creator": "AI Automators"}, {"group": "backup", "title": "Make.com Resume Error Handler", "href": "https://www.youtube.com/watch?v=7hXbsDgWXtM", "meta": "3:30", "prefix": "", "note": "", "creator": "Other sources"}, {"group": "backup", "title": "Make.com Break Error Handler", "href": "https://www.youtube.com/watch?v=t-cr1UyTGWs", "meta": "3:13", "prefix": "", "note": "", "creator": "Other sources"}], "goal_text": "Build scenarios with routers, iterators, aggregators and error handlers; know when Make beats n8n.", "free_text": "Make Academy is free. Make has a free plan with limited operations; the CampusX video confirms a free account is enough to follow along.", "practice_text": "Rebuild P1 in Make, then add a Router and an Iterator.", "projects": [1], "topics": ["Scenarios and routers", "Iterators and aggregators", "Error handlers"]}, {"id": "7", "title": "Zapier", "goal": "Build Zaps with filters, Paths, Formatter and AI steps; understand Zapier's strengths for quick app-to-app tasks.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=-leIp449qXA\">Automate Your Life in 4 Hours: Agent and Automation Zapier Course (freeCodeCamp)<\/a> 4:00:57<\/p>\n<p>Live check: about 92K views, 2.5K likes. The description says to follow along with a free Zapier account; simple two-step Zaps work on the free plan.<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=D8ui7pRq4Zg\">What Is Zapier? How It Works (CodeWithChris)<\/a> 14:56 · 26K views · quick intro first<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=QufC08E_zjU\">Zapier For Beginners Tutorial (Learn Skills Daily)<\/a> 56:04 · 19K views<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=VVQoGo0hYss\">Zapier Agents tutorial (Creator Magic)<\/a> 59:01 · optional<\/p><\/li>\n<\/ul>", "free_access": "Videos are free. Zapier has a free plan; multi-step Zaps and some features need a paid plan, so use the course's free-tier examples.", "practice": "Rebuild P1 in Zapier with Paths and Formatter, then write a one-page comparison of n8n, Make and Zapier.", "lessons": [{"group": "best", "title": "Automate Your Life in 4 Hours: Agent and Automation Zapier Course (freeCodeCamp)", "href": "https://www.youtube.com/watch?v=-leIp449qXA", "meta": "4:00:57", "prefix": "", "note": "Live check: about 92K views, 2.5K likes. The description says to follow along with a free Zapier account; simple two-step Zaps work on the free plan.", "creator": "freeCodeCamp"}, {"group": "backup", "title": "What Is Zapier? How It Works (CodeWithChris)", "href": "https://www.youtube.com/watch?v=D8ui7pRq4Zg", "meta": "14:56 · 26K views · quick intro first", "prefix": "", "note": "", "creator": "CodeWithChris"}, {"group": "backup", "title": "Zapier For Beginners Tutorial (Learn Skills Daily)", "href": "https://www.youtube.com/watch?v=QufC08E_zjU", "meta": "56:04 · 19K views", "prefix": "", "note": "", "creator": "Learn Skills Daily"}, {"group": "backup", "title": "Zapier Agents tutorial (Creator Magic)", "href": "https://www.youtube.com/watch?v=VVQoGo0hYss", "meta": "59:01 · optional", "prefix": "", "note": "", "creator": "Creator Magic"}], "goal_text": "Build Zaps with filters, Paths, Formatter and AI steps; understand Zapier's strengths for quick app-to-app tasks.", "free_text": "Videos are free. Zapier has a free plan; multi-step Zaps and some features need a paid plan, so use the course's free-tier examples.", "practice_text": "Rebuild P1 in Zapier with Paths and Formatter, then write a one-page comparison of n8n, Make and Zapier.", "projects": [1], "topics": ["Zaps, filters and Paths", "Formatter and AI steps", "Choosing between n8n, Make and Zapier"]}, {"id": "8", "title": "Docker fundamentals", "goal": "Understand images, containers, volumes, ports and Docker Compose well enough to self-host anything.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=3c-iBn73dDE\">Docker Tutorial for Beginners: Full Course in 3 Hours (TechWorld with Nana)<\/a> 2:46:15<\/p>\n<p>Live check: 6,496,643 views, 105,152 likes. The most-watched Docker beginner course I found, and it is the most-recommended in free-course roundups.<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=eGz9DS-aIeY\">You need to learn Docker RIGHT NOW (NetworkChuck)<\/a> 23:19 · gentle first look<\/p><\/li>\n<li><p><a href=\"https://www.freecodecamp.org/news/docker-full-course/\">freeCodeCamp Docker Full Course (7 hours, written overview)<\/a> for people new to terminals<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/playlist?list=PLe8LZCtW06l_vZJDXR-AlQkut24qn_jMA\">Nana's 1-hour crash-course playlist (Docker, Compose, Kubernetes)<\/a> shorter route<\/p><\/li>\n<\/ul>", "free_access": "All free. Docker Desktop is free for personal and small-business use; check Docker's current terms for your situation.", "practice": "Run a container, use a volume, and bring up a two-service Compose stack.", "lessons": [{"group": "best", "title": "Docker Tutorial for Beginners: Full Course in 3 Hours (TechWorld with Nana)", "href": "https://www.youtube.com/watch?v=3c-iBn73dDE", "meta": "2:46:15", "prefix": "", "note": "Live check: 6,496,643 views, 105,152 likes. The most-watched Docker beginner course We found, and it is the most-recommended in free-course roundups.", "creator": "TechWorld with Nana"}, {"group": "backup", "title": "You need to learn Docker RIGHT NOW (NetworkChuck)", "href": "https://www.youtube.com/watch?v=eGz9DS-aIeY", "meta": "23:19 · gentle first look", "prefix": "", "note": "", "creator": "NetworkChuck"}, {"group": "backup", "title": "freeCodeCamp Docker Full Course (7 hours, written overview)", "href": "https://www.freecodecamp.org/news/docker-full-course/", "meta": "for people new to terminals", "prefix": "", "note": "", "creator": "freeCodeCamp"}, {"group": "backup", "title": "Nana's 1-hour crash-course playlist (Docker, Compose, Kubernetes)", "href": "https://www.youtube.com/playlist?list=PLe8LZCtW06l_vZJDXR-AlQkut24qn_jMA", "meta": "shorter route", "prefix": "", "note": "", "creator": "TechWorld with Nana"}], "goal_text": "Understand images, containers, volumes, ports and Docker Compose well enough to self-host anything.", "free_text": "All free. Docker Desktop is free for personal and small-business use; check Docker's current terms for your situation.", "practice_text": "Run a container, use a volume, and bring up a two-service Compose stack.", "projects": [], "topics": ["Images and containers", "Volumes and ports", "Docker Compose"]}, {"id": "9", "title": "Self-host n8n", "goal": "Run n8n with Docker Compose and PostgreSQL behind HTTPS, with backups and a safe update routine.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=gyn8bcOLdcA\">Self-Host Your Own Automation Platform with n8n + Docker (Techno Tim)<\/a> 47:18<\/p>\n<p>Live check: 105,837 views, 2,429 likes. Covers Docker Compose, Postgres and HTTPS via the Traefik reverse proxy. It does not cover backups or updates, so pair it with the written guides below.<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=-ErfsM2TYsM\">How to Run n8n Locally: Full On-Premise Setup (NetworkChuck)<\/a> 378,073 views (YouTube listing)<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=dC2Q_cyzgjg\">Self-Hosting n8n with Docker: step by step (AI Workshop)<\/a> 9 min · about 271K views · recommended in an r/n8n learning thread<\/p><\/li>\n<li><p><a href=\"https://hostim.dev/blog/self-host-n8n-docker-compose/\">Written guide: n8n Docker Compose with Postgres, restarts and HTTPS (hostim.dev)<\/a> read<\/p><\/li>\n<li><p><a href=\"https://contabo.com/blog/self-hosting-n8n-a-comprehensive-docker-vps-guide/\">Written guide: Docker and VPS guide (Contabo)<\/a> read<\/p><\/li>\n<\/ul>", "free_access": "n8n's self-hosted Community Edition is free software. You still need a computer or a paid VPS to run it; a laptop or home server costs nothing extra.", "practice": "Deploy n8n + Postgres, restart the server and confirm workflows survive. Save your N8N_ENCRYPTION_KEY somewhere safe.", "lessons": [{"group": "best", "title": "Self-Host Your Own Automation Platform with n8n + Docker (Techno Tim)", "href": "https://www.youtube.com/watch?v=gyn8bcOLdcA", "meta": "47:18", "prefix": "", "note": "Live check: 105,837 views, 2,429 likes. Covers Docker Compose, Postgres and HTTPS via the Traefik reverse proxy. It does not cover backups or updates, so pair it with the written guides below.", "creator": "Techno Tim"}, {"group": "backup", "title": "How to Run n8n Locally: Full On-Premise Setup (NetworkChuck)", "href": "https://www.youtube.com/watch?v=-ErfsM2TYsM", "meta": "378,073 views (YouTube listing)", "prefix": "", "note": "", "creator": "NetworkChuck"}, {"group": "backup", "title": "Self-Hosting n8n with Docker: step by step (AI Workshop)", "href": "https://www.youtube.com/watch?v=dC2Q_cyzgjg", "meta": "9 min · about 271K views · recommended in an r/n8n learning thread", "prefix": "", "note": "", "creator": "AI Workshop"}, {"group": "backup", "title": "Written guide: n8n Docker Compose with Postgres, restarts and HTTPS (hostim.dev)", "href": "https://hostim.dev/blog/self-host-n8n-docker-compose/", "meta": "read", "prefix": "", "note": "", "creator": "hostim.dev"}, {"group": "backup", "title": "Written guide: Docker and VPS guide (Contabo)", "href": "https://contabo.com/blog/self-hosting-n8n-a-comprehensive-docker-vps-guide/", "meta": "read", "prefix": "", "note": "", "creator": "Contabo"}], "goal_text": "Run n8n with Docker Compose and PostgreSQL behind HTTPS, with backups and a safe update routine.", "free_text": "n8n's self-hosted Community Edition is free software. You still need a computer or a paid VPS to run it; a laptop or home server costs nothing extra.", "practice_text": "Deploy n8n + Postgres, restart the server and confirm workflows survive. Save your N8N_ENCRYPTION_KEY somewhere safe.", "projects": [], "topics": ["n8n with PostgreSQL", "HTTPS access", "Backups and safe updates"]}, {"id": "10", "title": "AI nodes and your first agent", "goal": "Know when to use a simple LLM node versus an AI Agent, and give an agent memory and tools.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=UtXzdmpysmU\">Build AI Agents with n8n: Complete Beginner's Automation Course (JavaScript Mastery)<\/a> 1:36:52<\/p>\n<p>Live check: 250,038 views, 4,524 likes. Public; no paid product required. The description includes a Hostinger sponsor link, which you can ignore.<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=kEtYJOijCBM\">How to Build AI Agents in n8n for Beginners (AI Foundations)<\/a> 50:00 · about 207K views, 5.3K likes<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=Ey18PDiaAYI\">Build and Sell n8n AI Agents: 8+ Hour Course (Nate Herk)<\/a> 8:26:38 · see Module 15 for how to use it<\/p><\/li>\n<\/ul>", "free_access": "Videos are free. AI model APIs (OpenAI, Gemini and others) can cost money after free credits; Module 13 shows the free local route with Ollama.", "practice": "Project P5: a chat-triggered agent with memory and two tools.", "lessons": [{"group": "best", "title": "Build AI Agents with n8n: Complete Beginner's Automation Course (JavaScript Mastery)", "href": "https://www.youtube.com/watch?v=UtXzdmpysmU", "meta": "1:36:52", "prefix": "", "note": "Live check: 250,038 views, 4,524 likes. Public; no paid product required. The description includes a Hostinger sponsor link, which you can ignore.", "creator": "JavaScript Mastery"}, {"group": "backup", "title": "How to Build AI Agents in n8n for Beginners (AI Foundations)", "href": "https://www.youtube.com/watch?v=kEtYJOijCBM", "meta": "50:00 · about 207K views, 5.3K likes", "prefix": "", "note": "", "creator": "AI Foundations"}, {"group": "backup", "title": "Build and Sell n8n AI Agents: 8+ Hour Course (Nate Herk)", "href": "https://www.youtube.com/watch?v=Ey18PDiaAYI", "meta": "8:26:38 · see Module 15 for how to use it", "prefix": "", "note": "", "creator": "Nate Herk"}], "goal_text": "Know when to use a simple LLM node versus an AI Agent, and give an agent memory and tools.", "free_text": "Videos are free. AI model APIs (OpenAI, Gemini and others) can cost money after free credits; Module 13 shows the free local route with Ollama.", "practice_text": "Project P5: a chat-triggered agent with memory and two tools.", "projects": [5], "topics": ["LLM node or AI Agent", "Agent memory", "Agent tools"]}, {"id": "11", "title": "RAG and vector databases", "goal": "Turn your own documents into a knowledge base an agent can search.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=FlGBvZ-6R-Q\">Creating a RAG Agent in n8n for Beginners (AI Foundations)<\/a> 35:41<\/p>\n<p>Live check: 89,245 views, 1,878 likes. Builds a document-chat agent with Google Drive, Pinecone and OpenAI; free tiers are used for the external services.<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=7oSHrU2io0Q\">Building Your First RAG Agent inside n8n, Supabase version (Michele Torti)<\/a> step by step<\/p><\/li>\n<li><p><a href=\"https://n8n.io/rag/\">n8n RAG page: starter template and extra videos<\/a> official<\/p><\/li>\n<\/ul>", "free_access": "Videos are free. Pinecone and Supabase have free tiers; embeddings and chat models may use paid API credit.", "practice": "Project P7: Drive to vector store to chatbot.", "lessons": [{"group": "best", "title": "Creating a RAG Agent in n8n for Beginners (AI Foundations)", "href": "https://www.youtube.com/watch?v=FlGBvZ-6R-Q", "meta": "35:41", "prefix": "", "note": "Live check: 89,245 views, 1,878 likes. Builds a document-chat agent with Google Drive, Pinecone and OpenAI; free tiers are used for the external services.", "creator": "AI Foundations"}, {"group": "backup", "title": "Building Your First RAG Agent inside n8n, Supabase version (Michele Torti)", "href": "https://www.youtube.com/watch?v=7oSHrU2io0Q", "meta": "step by step", "prefix": "", "note": "", "creator": "Michele Torti"}, {"group": "backup", "title": "n8n RAG page: starter template and extra videos", "href": "https://n8n.io/rag/", "meta": "official", "prefix": "", "note": "", "creator": "n8n"}], "goal_text": "Turn your own documents into a knowledge base an agent can search.", "free_text": "Videos are free. Pinecone and Supabase have free tiers; embeddings and chat models may use paid API credit.", "practice_text": "Project P7: Drive to vector store to chatbot.", "projects": [7], "topics": ["Embeddings and vector databases", "Your documents as a knowledge base", "A chatbot that searches them"]}, {"id": "12", "title": "MCP and multi-agent systems", "goal": "Understand MCP (how agents call tools) and design a manager agent that delegates to specialist sub-agents.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=cGuyrANVi4A\">How Model Context Protocol (MCP) actually works (Google Cloud Tech)<\/a> 7:58 · about 298K views, 8.5K likes (YouTube API)<\/p>\n<p><a href=\"https://www.youtube.com/watch?v=PLyCki2K0Lg\">Why we built and donated MCP (Anthropic)<\/a> 35:32<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.classcentral.com/course/youtube-multi-agent-systems-have-never-been-easier-to-build-n8n-no-code-489588\">Multi-Agent Systems Have Never Been Easier to Build (Nate Herk, 20 min)<\/a> Class Central page links to the YouTube video<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=C-JBGZ56K5k\">Master Multi-AI Agent Workflows in n8n<\/a> 9:34<\/p><\/li>\n<li><p><a href=\"https://blog.n8n.io/multi-agent-systems/\">n8n blog: multi-agent systems, step-by-step<\/a> read<\/p><\/li>\n<\/ul>", "free_access": "All free.", "practice": "Project P8: a manager agent with a research sub-agent and an email sub-agent.", "lessons": [{"group": "best", "title": "How Model Context Protocol (MCP) actually works (Google Cloud Tech)", "href": "https://www.youtube.com/watch?v=cGuyrANVi4A", "meta": "7:58 · about 298K views, 8.5K likes (YouTube API)", "prefix": "", "note": "", "creator": "Google Cloud Tech"}, {"group": "best", "title": "Why we built and donated MCP (Anthropic)", "href": "https://www.youtube.com/watch?v=PLyCki2K0Lg", "meta": "35:32", "prefix": "", "note": "", "creator": "Anthropic"}, {"group": "backup", "title": "Multi-Agent Systems Have Never Been Easier to Build (Nate Herk, 20 min)", "href": "https://www.classcentral.com/course/youtube-multi-agent-systems-have-never-been-easier-to-build-n8n-no-code-489588", "meta": "Class Central page links to the YouTube video", "prefix": "", "note": "", "creator": "Nate Herk"}, {"group": "backup", "title": "Master Multi-AI Agent Workflows in n8n", "href": "https://www.youtube.com/watch?v=C-JBGZ56K5k", "meta": "9:34", "prefix": "", "note": "", "creator": "Other sources"}, {"group": "backup", "title": "n8n blog: multi-agent systems, step-by-step", "href": "https://blog.n8n.io/multi-agent-systems/", "meta": "read", "prefix": "", "note": "", "creator": "n8n blog"}], "goal_text": "Understand MCP (how agents call tools) and design a manager agent that delegates to specialist sub-agents.", "free_text": "All free.", "practice_text": "Project P8: a manager agent with a research sub-agent and an email sub-agent.", "projects": [8], "topics": ["How agents call tools with MCP", "A manager agent with sub-agents", "Delegation to specialists"]}, {"id": "13", "title": "Private and free AI with Ollama", "goal": "Run a language model locally so your agents work without API fees.", "best_pick": "<a href=\"https://www.youtube.com/watch?v=tQ2FpZclxrA\">Part 1: n8n + Ollama local setup, step by step<\/a> 28:10 · about 25K views", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=YcAYmIFtA0o\">Ollama Masterclass 2026: 3-Hour Full Course (CampusX)<\/a> 2:49:41 · about 104K views, 2.7K likes<\/p><\/li>\n<\/ul>", "free_access": "Software is free. Local models need a reasonably powerful computer; smaller models run on modest hardware.", "practice": "Swap a cloud model for an Ollama model in P6 or P7 (see template in P9).", "lessons": [{"group": "best", "title": "Part 1: n8n + Ollama local setup, step by step", "href": "https://www.youtube.com/watch?v=tQ2FpZclxrA", "meta": "28:10 · about 25K views", "prefix": "", "note": "", "creator": "Other sources"}, {"group": "backup", "title": "Ollama Masterclass 2026: 3-Hour Full Course (CampusX)", "href": "https://www.youtube.com/watch?v=YcAYmIFtA0o", "meta": "2:49:41 · about 104K views, 2.7K likes", "prefix": "", "note": "", "creator": "CampusX"}], "goal_text": "Run a language model locally so your agents work without API fees.", "free_text": "Software is free. Local models need a reasonably powerful computer; smaller models run on modest hardware.", "practice_text": "Swap a cloud model for an Ollama model in P6 or P7 (see template in P9).", "projects": [6, 7, 9], "topics": ["Running a language model locally", "Connecting it to your agents", "Working without API fees"]}, {"id": "14", "title": "Scaling with queue mode", "goal": "Split n8n into a main instance, webhook processor and workers using Redis and PostgreSQL.", "best_pick": "<p><a href=\"https://docs.n8n.io/hosting/scaling/queue-mode/\">Official n8n docs: queue mode<\/a> primary reference<\/p>\n<p>The docs explain that queue mode stops the main instance being blocked by long workflows and lets you scale workers separately.<\/p>", "backups": "<ul>\n<li><p><a href=\"https://www.hostinger.com/tutorials/n8n-queue-mode/\">Hostinger walkthrough: configure queue mode on a VPS<\/a> read; includes docker compose scale commands<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=Qunvwm3ZIpY\">How to Scale n8n for Production: Master and Worker (Mohamed Naji Aboo)<\/a> 26:33 · Postgres, Redis and workers · weak social proof: 1,826 views, 10 likes<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=_RKD9J0UyAw\">n8n Queue Mode: Scale Your Workflows with Docker (DailyAi.Studio)<\/a> 15:30 · 78,688 views but only 136 likes; Hostinger-sponsored<\/p><\/li>\n<\/ul>", "free_access": "All free to read or watch. Honest note: We found no queue-mode video with strong engagement, so treat the docs as the primary source.", "practice": "Project P10: run 1 main + 2 workers and push 100 webhook calls through.", "lessons": [{"group": "best", "title": "Official n8n docs: queue mode", "href": "https://docs.n8n.io/hosting/scaling/queue-mode/", "meta": "primary reference", "prefix": "", "note": "The docs explain that queue mode stops the main instance being blocked by long workflows and lets you scale workers separately.", "creator": "n8n documentation"}, {"group": "backup", "title": "Hostinger walkthrough: configure queue mode on a VPS", "href": "https://www.hostinger.com/tutorials/n8n-queue-mode/", "meta": "read; includes docker compose scale commands", "prefix": "", "note": "", "creator": "Hostinger"}, {"group": "backup", "title": "How to Scale n8n for Production: Master and Worker (Mohamed Naji Aboo)", "href": "https://www.youtube.com/watch?v=Qunvwm3ZIpY", "meta": "26:33 · Postgres, Redis and workers · weak social proof: 1,826 views, 10 likes", "prefix": "", "note": "", "creator": "Mohamed Naji Aboo"}, {"group": "backup", "title": "n8n Queue Mode: Scale Your Workflows with Docker (DailyAi.Studio)", "href": "https://www.youtube.com/watch?v=_RKD9J0UyAw", "meta": "15:30 · 78,688 views but only 136 likes; Hostinger-sponsored", "prefix": "", "note": "", "creator": "DailyAi.Studio"}], "goal_text": "Split n8n into a main instance, webhook processor and workers using Redis and PostgreSQL.", "free_text": "All free to read or watch. Honest note: We found no queue-mode video with strong engagement, so treat the docs as the primary source.", "practice_text": "Project P10: run 1 main + 2 workers and push 100 webhook calls through.", "projects": [10], "topics": ["Main, webhook and worker instances", "Redis and PostgreSQL", "Scaling workers separately"]}, {"id": "15", "title": "Production hardening and the business side", "goal": "Monitoring, backups, secrets, documentation, handoff and (optionally) selling automation services.", "best_pick": "<p><a href=\"https://www.youtube.com/watch?v=Ey18PDiaAYI\">Build and Sell n8n AI Agents: 8+ Hour Course (Nate Herk)<\/a> 8:26:38<\/p>\n<p>Live check: 1,936,375 views, about 60K likes, public, with chapter timestamps. Reddit's r/n8n threads repeatedly suggest starting with this course. Use the chapters to jump to API setup, memory, MCP and self-hosting rather than watching straight through.<\/p>", "backups": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/1534-back-up-your-n8n-workflows-to-github/\">Backup n8n workflows to GitHub (template)<\/a> workflow template<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=TZ43SRdTMs0\">Ultimate n8n Course: Beginner to Pro in 17 Hours (Ryan and Matt Data Science)<\/a> 17:16:45 · about 107K views · optional marathon; viewers call it a top beginner-to-moderate tutorial<\/p><\/li>\n<\/ul>", "free_access": "Free to watch. Creators promote paid communities and templates; none are required for the courses above.", "practice": "Project P11/P12: harden everything and ship the capstone.", "lessons": [{"group": "best", "title": "Build and Sell n8n AI Agents: 8+ Hour Course (Nate Herk)", "href": "https://www.youtube.com/watch?v=Ey18PDiaAYI", "meta": "8:26:38", "prefix": "", "note": "Live check: 1,936,375 views, about 60K likes, public, with chapter timestamps. Reddit's r/n8n threads repeatedly suggest starting with this course. Use the chapters to jump to API setup, memory, MCP and self-hosting rather than watching straight through.", "creator": "Nate Herk"}, {"group": "backup", "title": "Backup n8n workflows to GitHub (template)", "href": "https://n8n.io/workflows/1534-back-up-your-n8n-workflows-to-github/", "meta": "workflow template", "prefix": "", "note": "", "creator": "n8n"}, {"group": "backup", "title": "Ultimate n8n Course: Beginner to Pro in 17 Hours (Ryan and Matt Data Science)", "href": "https://www.youtube.com/watch?v=TZ43SRdTMs0", "meta": "17:16:45 · about 107K views · optional marathon; viewers call it a top beginner-to-moderate tutorial", "prefix": "", "note": "", "creator": "Ryan and Matt Data Science"}], "goal_text": "Monitoring, backups, secrets, documentation, handoff and (optionally) selling automation services.", "free_text": "Free to watch. Creators promote paid communities and templates; none are required for the courses above.", "practice_text": "Project P11/P12: harden everything and ship the capstone.", "projects": [11, 12], "topics": ["Monitoring and backups", "Secrets and documentation", "Handoff and selling automation services"]}, {"id": "B", "title": "Bonus: Claude Code and MCP-driven automation", "goal": "A newer route: have an AI coding agent build and run automations for you, using MCP servers.", "best_pick": "<a href=\"https://www.youtube.com/watch?v=jdbOVepEtUE\">Claude Code for Non-Coders (6 Hour Course) (Nate Herk)<\/a> 5:59:00 · about 259K views (YouTube sidebar listing)", "backups": "<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=mpALXah_PBg\">Nate Herk: Build and Sell with Claude Code (10+ hours)<\/a> about 1M views (YouTube sidebar listing)<\/p><\/li>\n<\/ul>", "free_access": "Videos are free. Claude Code itself needs an Anthropic account and has its own pricing; check Anthropic's site.", "practice": "Optional: recreate Project P2 by describing it to an AI coding agent.", "lessons": [{"group": "best", "title": "Claude Code for Non-Coders (6 Hour Course) (Nate Herk)", "href": "https://www.youtube.com/watch?v=jdbOVepEtUE", "meta": "5:59:00 · about 259K views (YouTube sidebar listing)", "prefix": "", "note": "", "creator": "Nate Herk"}, {"group": "backup", "title": "Nate Herk: Build and Sell with Claude Code (10+ hours)", "href": "https://www.youtube.com/watch?v=mpALXah_PBg", "meta": "about 1M views (YouTube sidebar listing)", "prefix": "", "note": "", "creator": "Nate Herk"}], "goal_text": "A newer route: have an AI coding agent build and run automations for you, using MCP servers.", "free_text": "Videos are free. Claude Code itself needs an Anthropic account and has its own pricing; check Anthropic's site.", "practice_text": "Optional: recreate Project P2 by describing it to an AI coding agent.", "projects": [2], "topics": ["AI coding agents", "MCP servers", "Describing a workflow instead of building it"]}], "calendar": [{"wk": "1", "watch": "<p><strong>Meet n8n, ship your first workflow<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=4BVTkqbn_tY\">Official Beginner 1/9: Intro to Automation<\/a> 12m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=y_cpFMF1pzk\">Official Beginner 2/9: APIs and Webhooks<\/a> 15m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=rCPXBkeBWCQ\">Official Beginner 3/9: What are nodes?<\/a> 13m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=ZbIVOy_GPyQ\">AI Foundations n8n tutorial<\/a> 32m<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Create an n8n Cloud trial or local install<\/p><\/li>\n<li><p>n8n Academy Quickstart<\/p><\/li>\n<li><p>Build Project P1<\/p><\/li>\n<\/ul>", "check": "Explain trigger vs action vs webhook. P1 runs end to end.", "time": "5 h"}, {"wk": "2", "watch": "<p><strong>Data, logic and HTTP<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=2YfWuNziPE4\">Official Beginner 4/9: Data in n8n<\/a> 16m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=kkrA7tGHYNo\">Official Beginner 5/9: Core concepts<\/a> 14m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=Rmi-ckbMOQE\">Official Beginner 6/9: Useful nodes<\/a> 16m<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Call a public API with HTTP Request<\/p><\/li>\n<li><p>Build Project P2 (lead router)<\/p><\/li>\n<li><p>Optional: first hour of the CampusX masterclass<\/p><\/li>\n<\/ul>", "check": "Read JSON, map fields, write an expression.", "time": "5 h"}, {"wk": "3", "watch": "<p><strong>Make it reliable<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=XEUVl3bbMhI\">Official Beginner 7/9: Error handling<\/a> 15m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=Gxe_RfCRH-o\">Official Beginner 8/9: Debugging<\/a> 16m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=pI0W-0Qcwmo\">Official Beginner 9/9: Collaboration<\/a> 11m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=TFTLMQLozCI\">Advanced 1/8: Complex data flows<\/a> 17m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=zcNB8L4_9mA\">Advanced 3/8: Pinning data<\/a> 7m<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Build Project P3 (error alert)<\/p><\/li>\n<li><p>Set it as the error workflow for P1 and P2<\/p><\/li>\n<\/ul>", "check": "Break a workflow on purpose and get the alert.", "time": "5 h"}, {"wk": "4", "watch": "<p><strong>Advanced patterns<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=JM4jqYs4Fxo\">Advanced 2/8: Technical nodes<\/a> 17m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=xr05Ie_Hkyg\">Advanced 4/8: Subworkflows<\/a> 8m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=77Ewdaby47M\">Advanced 5/8: Error workflows<\/a> 8m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=wOKLEfeJLVE\">Advanced 6/8: Full example<\/a> 14m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=2RAZYNigqOY\">Advanced 7/8: Handling files<\/a> 7m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=fXEubzmVJ_E\">Advanced 8/8: Enterprise features<\/a> 12m<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Refactor P2 into parent + sub-workflow<\/p><\/li>\n<li><p>Handle a file (download PDF, save to Drive)<\/p><\/li>\n<li><p>Add backup workflows (P4)<\/p><\/li>\n<\/ul>", "check": "P2 runs through a sub-workflow; backups appear on schedule.", "time": "6 h"}, {"wk": "5", "watch": "<p><strong>Make.com<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://academy.make.com/bundles/make-basics\">Make Academy: Make Basics path<\/a> about 3h<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=Gp-jRn86E8g\">Iterators and Aggregators (AI Automators)<\/a> 15m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=1yHbB8N4l1c\">CampusX Make masterclass (first 90 min)<\/a> 3h07 total<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Rebuild P1 in Make from a template<\/p><\/li>\n<li><p>Add a Router and an Iterator<\/p><\/li>\n<li><p>Add an error handler<\/p><\/li>\n<\/ul>", "check": "Explain iterator vs aggregator in one sentence.", "time": "6 h"}, {"wk": "6", "watch": "<p><strong>Zapier and tool comparison<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=D8ui7pRq4Zg\">What Is Zapier? (CodeWithChris)<\/a> 15m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=-leIp449qXA\">freeCodeCamp Zapier course (first 2 hours)<\/a> 4h total<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Rebuild P1 in Zapier with Paths + Formatter<\/p><\/li>\n<li><p>Write a 1-page n8n vs Make vs Zapier comparison<\/p><\/li>\n<\/ul>", "check": "Pick the right tool for 3 sample jobs and justify it.", "time": "5 h"}, {"wk": "7", "watch": "<p><strong>Docker fundamentals<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=3c-iBn73dDE\">Nana: Docker Tutorial for Beginners<\/a> 2h46<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=eGz9DS-aIeY\">NetworkChuck: Docker 101<\/a> 23m<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Run nginx, map ports, use a volume<\/p><\/li>\n<li><p>Write a docker-compose.yml with two services<\/p><\/li>\n<\/ul>", "check": "Stop and restart a Compose stack without losing data.", "time": "6 h"}, {"wk": "8", "watch": "<p><strong>Self-host n8n<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=gyn8bcOLdcA\">Techno Tim: Self-host n8n + Docker<\/a> 47m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=-ErfsM2TYsM\">NetworkChuck: Run n8n locally<\/a><\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=dC2Q_cyzgjg\">AI Workshop: Self-host with Docker<\/a> 9m<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Deploy n8n + Postgres with Compose<\/p><\/li>\n<li><p>Add HTTPS (reverse proxy or tunnel)<\/p><\/li>\n<li><p>Import P1 to P3; save N8N_ENCRYPTION_KEY<\/p><\/li>\n<\/ul>", "check": "Reboot the server: workflows and credentials survive.", "time": "6 h"}, {"wk": "9", "watch": "<p><strong>AI agents 101<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=UtXzdmpysmU\">JavaScript Mastery: AI Agents with n8n<\/a> 1h37<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=kEtYJOijCBM\">AI Foundations: AI agents for beginners<\/a> 50m<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Build Project P5 (chat agent with memory + 2 tools)<\/p><\/li>\n<\/ul>", "check": "Agent answers using a tool call you can see in the logs.", "time": "6 h"}, {"wk": "10", "watch": "<p><strong>Agents that work for real<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=Ey18PDiaAYI\">Nate Herk 8-hour course: use chapters on APIs, prompting and memory<\/a> pick about 3h<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Build Project P6 (email triage agent)<\/p><\/li>\n<li><p>Add a human-approval step before any email is sent<\/p><\/li>\n<\/ul>", "check": "Agent never sends without approval; errors are alerted.", "time": "6 h"}, {"wk": "11", "watch": "<p><strong>RAG and vector databases<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=FlGBvZ-6R-Q\">AI Foundations: RAG agent for beginners<\/a> 36m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=7oSHrU2io0Q\">Michele Torti: first RAG agent (Supabase)<\/a><\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Build Project P7 (Drive to vector store to chatbot)<\/p><\/li>\n<li><p>Test with 5 questions you know the answers to<\/p><\/li>\n<\/ul>", "check": "Chatbot cites the right document 4 out of 5 times.", "time": "6 h"}, {"wk": "12", "watch": "<p><strong>MCP and multi-agent<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=cGuyrANVi4A\">How MCP actually works (Google Cloud Tech)<\/a> 8m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=PLyCki2K0Lg\">Why we built MCP (Anthropic)<\/a> 36m<\/p><\/li>\n<li><p><a href=\"https://www.classcentral.com/course/youtube-multi-agent-systems-have-never-been-easier-to-build-n8n-no-code-489588\">Multi-agent systems (Nate Herk)<\/a> 20m<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Build Project P8 (manager + 2 sub-agents)<\/p><\/li>\n<\/ul>", "check": "Manager routes 3 different requests to the right sub-agent.", "time": "5 h"}, {"wk": "13", "watch": "<p><strong>Private AI with Ollama<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=tQ2FpZclxrA\">n8n + Ollama local setup, Part 1<\/a> 28m<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=YcAYmIFtA0o\">CampusX Ollama Masterclass (selected parts)<\/a> 2h50 total<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Install Ollama; swap a cloud model for a local one (P9)<\/p><\/li>\n<\/ul>", "check": "Same workflow answers using a local model, with $0 API cost.", "time": "5 h"}, {"wk": "14", "watch": "<p><strong>Scale with queue mode<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://docs.n8n.io/hosting/scaling/queue-mode/\">n8n docs: queue mode<\/a> read<\/p><\/li>\n<li><p><a href=\"https://www.hostinger.com/tutorials/n8n-queue-mode/\">Hostinger queue-mode guide<\/a> read<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=Qunvwm3ZIpY\">Master and Worker architecture (video)<\/a> 27m<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Build Project P10: Redis + 2 workers<\/p><\/li>\n<li><p>Fire 100 test webhook calls<\/p><\/li>\n<\/ul>", "check": "Show the queue draining across both workers.", "time": "5 h"}, {"wk": "15", "watch": "<p><strong>Production hardening<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://community.n8n.io/t/how-to-set-up-an-error-workflow-in-n8n-before-production-fails/293914\">Community guide: Error Workflow before production fails<\/a> read<\/p><\/li>\n<li><p><a href=\"https://www.youtube.com/watch?v=Ey18PDiaAYI\">Nate Herk course: self-hosting and lessons sections<\/a> pick chapters<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Default error workflow on every flow<\/p><\/li>\n<li><p>Rotate and store secrets safely<\/p><\/li>\n<li><p>Write a one-page README for each workflow<\/p><\/li>\n<\/ul>", "check": "A stranger could run and fix your workflows from the README.", "time": "5 h"}, {"wk": "16", "watch": "<p><strong>Capstone and portfolio<\/strong><\/p>\n<ul>\n<li><p><a href=\"https://www.youtube.com/watch?v=jdbOVepEtUE\">Optional bonus: Claude Code for Non-Coders<\/a> 5h59<\/p><\/li>\n<\/ul>", "build": "<ul>\n<li><p>Build Project P12 (capstone)<\/p><\/li>\n<li><p>Record a 3-minute demo<\/p><\/li>\n<li><p>Publish your workflows and README<\/p><\/li>\n<\/ul>", "check": "Capstone passes the checklist in Section 5.", "time": "8 h"}], "projects": [{"project": "P1. Form to Sheets to email", "tool": "n8n, Make, Zapier", "templates": "<ul>\n<li><p>n8n <a href=\"https://n8n.io/workflows/8574-automated-web-form-data-collection-and-storage-to-google-sheets/\">Automated web form data collection to Google Sheets<\/a><\/p><\/li>\n<li><p>n8n <a href=\"https://n8n.io/workflows/6711-automated-lead-response-template-using-google-forms-sheets-and-gmail/\">Automated lead response: Forms, Sheets, Gmail<\/a><\/p><\/li>\n<li><p>n8n <a href=\"https://n8n.io/workflows/7432-instant-gmail-notifications-for-google-form-submissions/\">Instant Gmail notifications for Google Form submissions<\/a><\/p><\/li>\n<li><p>Make <a href=\"https://www.make.com/en/templates/1723-send-messages-via-gmail-for-new-google-forms-responses\">Send messages via Gmail for new Google Forms responses<\/a><\/p><\/li>\n<li><p>Make <a href=\"https://www.make.com/en/templates/3474-update-google-sheets-with-form-responses-from-google-forms-for-valid-emails-and-send-a-slack-message\">Update Sheets from Forms, valid emails, Slack message<\/a><\/p><\/li>\n<li><p>Zapier <a href=\"https://zapier.com/templates/details/a7eba81d7d32500b9d09901ab96d8386470f9c9d6937d9949bcd2596365b3ace\">Log Forms responses to Sheets, Docs and Gmail<\/a><\/p><\/li>\n<\/ul>", "skill": "Triggers, mapping"}, {"project": "P2. Lead router with branching", "tool": "n8n", "templates": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/6723-automate-lead-management-from-website-forms-to-google-sheets-and-slack/\">Automate lead management: website forms to Sheets and Slack<\/a><\/p><\/li>\n<li><p><a href=\"https://n8n.io/workflows/6414-automated-lead-nurturing-and-qualification-with-gmail-google-sheets-and-slack/\">Lead nurturing and qualification: Gmail, Sheets, Slack<\/a><\/p><\/li>\n<\/ul>", "skill": "Webhook, IF/Switch"}, {"project": "P3. Global error alert", "tool": "n8n", "templates": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/1326-get-a-slack-alert-when-a-workflow-went-wrong/\">Get a Slack alert when a workflow went wrong<\/a><\/p><\/li>\n<li><p><a href=\"https://n8n.io/workflows/4519-centralized-n8n-error-management-system-with-automated-email-alerts-via-gmail/\">Centralized error management with Gmail alerts<\/a><\/p><\/li>\n<\/ul>", "skill": "Error Trigger"}, {"project": "P4. Automatic workflow backups", "tool": "n8n", "templates": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/1534-back-up-your-n8n-workflows-to-github/\">Back up your n8n workflows to GitHub<\/a><\/p><\/li>\n<li><p><a href=\"https://n8n.io/workflows/2886-backup-all-n8n-workflows-to-google-drive-every-4-hours/\">Back up all n8n workflows to Google Drive every 4 hours<\/a><\/p><\/li>\n<\/ul>", "skill": "Scheduling, n8n API"}, {"project": "P5. First AI agent with memory", "tool": "n8n", "templates": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/1954-ai-agent-chat/\">AI Agent Chat (n8n Team starter)<\/a><\/p><\/li>\n<\/ul>", "skill": "Agent, memory, tools"}, {"project": "P6. Email triage agent (with approval)", "tool": "n8n", "templates": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/9157-ai-powered-email-triage-and-auto-response-system-with-openai-agents-and-gmail/\">AI email triage and auto-response with OpenAI agents and Gmail<\/a><\/p><\/li>\n<\/ul>", "skill": "Prompting, safety"}, {"project": "P7. RAG chatbot on your documents", "tool": "n8n", "templates": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/1960-ask-questions-about-a-pdf-using-ai/\">Ask questions about a PDF using AI (simplest)<\/a><\/p><\/li>\n<li><p><a href=\"https://n8n.io/workflows/2753-rag-chatbot-for-company-documents-using-google-drive-and-gemini/\">RAG chatbot for company docs: Drive, Gemini, Pinecone<\/a><\/p><\/li>\n<li><p><a href=\"https://n8n.io/workflows/6538-company-knowledge-base-agent-rag/\">Company knowledge base agent: Supabase + Telegram<\/a><\/p><\/li>\n<li><p><a href=\"https://n8n.io/workflows/9007-create-a-self-updating-rag-chatbot-with-google-drive-gemini-and-supabase/\">Self-updating RAG chatbot: Drive, Gemini, Supabase<\/a><\/p><\/li>\n<\/ul>", "skill": "Embeddings, vector DB"}, {"project": "P8. Manager agent with sub-agents", "tool": "n8n", "templates": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/7158-beginner-manager-agent-with-sub-agent-tools/\">Beginner manager agent with sub-agent tools<\/a><\/p><\/li>\n<li><p><a href=\"https://n8n.io/workflows/11525-build-a-multi-agent-system-with-n8n-qdrant-gmail-and-openai/\">Multi-agent system with n8n, Qdrant, Gmail and OpenAI<\/a><\/p><\/li>\n<\/ul>", "skill": "Delegation"}, {"project": "P9. Local-model support responder", "tool": "n8n + Ollama", "templates": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/4760-gmail-customer-support-auto-responder-with-ollama-llm-and-pinecone-rag/\">Gmail support auto-responder with Ollama and Pinecone RAG<\/a><\/p><\/li>\n<\/ul>", "skill": "Local LLMs"}, {"project": "P10. Queue-mode lab (1 main + 2 workers)", "tool": "Docker, Redis", "templates": "<ul>\n<li><p><a href=\"https://docs.n8n.io/hosting/scaling/queue-mode/\">Official docs: queue mode<\/a><\/p><\/li>\n<li><p><a href=\"https://www.hostinger.com/tutorials/n8n-queue-mode/\">Hostinger step-by-step<\/a><\/p><\/li>\n<\/ul>", "skill": "Scaling"}, {"project": "P11. Website to RAG support bot", "tool": "n8n + Firecrawl", "templates": "<ul>\n<li><p><a href=\"https://n8n.io/workflows/19587-build-a-website-rag-support-chatbot-with-firecrawl-pinecone-and-gemini/\">Website RAG support chatbot with Firecrawl, Pinecone, Gemini<\/a><\/p><\/li>\n<\/ul>", "skill": "Scraping + RAG"}, {"project": "P12. Capstone: your own multi-workflow system", "tool": "Any", "templates": "<ul>\n<li><p><a href=\"https://docs.n8n.io/courses/\">Combine P2 + P3 + P6/P7/P8 with sub-workflows, error alerts, backups, README<\/a><\/p><\/li>\n<\/ul>", "skill": "Everything"}], "verification": [["n8n Beginner Course 1/9", "n8n (official)", "12:48", "878,043", "11,693", "Live page: public, no subscription"], ["n8n Beginner Course 2/9", "n8n (official)", "15:29", "361,695", "5,253", "Live page + transcript read"], ["Beginner playlist (9 lessons)", "n8n (official)", "about 2h", "1,477,881 total", "n/a", "Live playlist page"], ["Advanced playlist (8 lessons)", "n8n (official)", "about 1h40", "183,473 total", "n/a", "Live playlist page"], ["AI Agents with n8n", "JavaScript Mastery", "1:36:52", "250,038", "4,524", "Live page"], ["n8n Full Tutorial for Beginners", "AI Foundations", "31:43", "419,889", "9,825", "Live page"], ["Build and Sell n8n AI Agents", "Nate Herk", "8:26:38", "1,936,375", "about 60K", "Live search result page + r/n8n recommendations"], ["Docker Tutorial for Beginners", "TechWorld with Nana", "2:46:15", "6,496,643", "105,152", "Live page"], ["Self-Host n8n + Docker", "Techno Tim", "47:18", "105,837", "2,429", "Live page + description checked"], ["Zapier Course (4 hours)", "freeCodeCamp", "4:00:57", "about 92.2K", "about 2.5K", "Live page"], ["Make.com Masterclass", "CampusX", "3:07:33", "49,795", "1,301", "Live page"], ["RAG Agent for Beginners", "AI Foundations", "35:41", "89,245", "1,878", "Live page"], ["Queue Mode with Docker", "DailyAi.Studio", "15:30", "78,688", "136", "Live page; weak like ratio, sponsored"], ["Master and Worker (queue mode)", "Mohamed Naji Aboo", "26:33", "1,826", "10", "Live page; very low reach"], ["Complete n8n Masterclass 2026", "CampusX", "3:48:15", "about 176K", "about 4.4K", "YouTube API via Developer Educators"], ["How MCP actually works", "Google Cloud Tech", "7:58", "about 298K", "about 8.5K", "YouTube API via Developer Educators"], ["How to Run n8n Locally", "NetworkChuck", "n/a", "378,073", "n/a", "YouTube search listing"]]};
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent.replace(/\s+/g,' ').trim(); };
+const firstLinkText = html => { const d = document.createElement('div'); d.innerHTML = html || ''; const a = d.querySelector('a'); return a ? a.textContent.trim() : strip(html); };
+
+const ICONS = {
+  flow:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/>',
+  api:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
+  branch:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 3-3 4-7 4H6"/>',
+  shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  router:'<circle cx="12" cy="12" r="2"/><circle cx="4" cy="12" r="1.5"/><circle cx="20" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/><path d="M5.5 12H10M14 11l4.8-4M14 13l4.8 4"/>',
+  bolt:'<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
+  box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  server:'<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+  bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',
+  db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  net:'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/>',
+  chip:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+  stack:'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="14" height="4" rx="1"/><rect x="3" y="16" width="10" height="4" rx="1"/>',
+  rocket:'<path d="M5 19c0-3 1-5 3-7l5-5c3-3 6-3 7-3 0 1 0 4-3 7l-5 5c-2 2-4 3-7 3z"/><circle cx="15" cy="9" r="1.5"/><path d="M5 19l-2 2"/>',
+  term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+  check:'<path d="M5 12l5 5 9-10"/>',
+  play:'<path d="M8 5.5v13l11-6.5z"/>',
+  doc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  tool:'<path d="M4 20l7-7"/><path d="M14 4l6 6-3 3-6-6z"/><path d="M11 13l-2-2"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  yt:'<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
+};
+const starSvg = () => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5L2.7 9.6l6.5-.8z"/></svg>';
+const badgeSvg = () => { const p = []; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r = i % 2 ? 8.6 : 10.2; p.push((12 + r * Math.cos(a)).toFixed(2) + ',' + (12 + r * Math.sin(a)).toFixed(2)); } return '<svg class="vbadge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><polygon points="' + p.join(' ') + '"/><path d="M8.2 12.2l2.7 2.7 5-5.3"/></svg>'; };
+const svgIcon = (k, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+const MOD_ICON = ['flow','api','branch','shield','layers','router','bolt','box','server','bot','db','net','chip','stack','rocket','term'];
+const MOD_TAG  = ['n8n','n8n','n8n','n8n','n8n','Make','Zapier','Docker','Self-hosting','AI agents','RAG','MCP','Ollama','Scaling','Production','Bonus'];
+
+const PILLARS = [
+  {name:'Foundations', icon:'flow', mods:[0,1,2], text:'Meet n8n, learn how APIs and webhooks talk to each other, then get confident with the logic and data nodes. You build a form to Sheets to email workflow and a lead router along the way.'},
+  {name:'Reliability', icon:'shield', mods:[3,4], text:'Add error workflows, debug with execution logs and pinned data, split big automations into sub-workflows and handle files, so your automations tell you when they break.'},
+  {name:'Make and Zapier', icon:'router', mods:[5,6], text:'Once you know n8n, each of these takes only a few days. Learn scenarios, routers, iterators and Zaps with Paths, then compare the three tools for real jobs.'},
+  {name:'Self-hosting', icon:'server', mods:[7,8], text:'Understand images, containers, volumes and Docker Compose, then run n8n with PostgreSQL behind HTTPS, with backups and a safe update routine.'},
+  {name:'AI agents', icon:'bot', mods:[9,10,11,12], text:'Use AI nodes, build agents with memory and tools, search your own documents with RAG, learn MCP and multi-agent systems, and run free local models with Ollama.'},
+  {name:'Scale and ship', icon:'rocket', mods:[13,14], text:'Run n8n in queue mode with Redis and workers, then cover monitoring, backups, secrets, documentation and the business side. Week 16 ends with a capstone you can show.'}
+];
+
+/* ---------- persistence (per viewer, best effort) ---------- */
+const KEY = 'automation-school-progress-v1';
+let store = {l:{}, w:{}, p:{}, t:{}, f:{}, u:false, c:{name:'', gen:false, date:'', code:''}};
+
+const access = {client:null, user:null, ready:false, target:null, pending:Promise.resolve(), epoch:0};
+const blankProgress = () => ({l:{},w:{},p:{},t:{},f:{},u:false,c:{name:'',gen:false,date:'',code:''}});
+const accessDialog=document.createElement('dialog');
+accessDialog.innerHTML='<form id="school-signin"><h2>Sign in to start a module</h2><p>Your lesson progress follows your account.</p><label>Email address <input type="email" name="email" autocomplete="email" required></label><button class="pill" type="submit">Email me a sign-in link</button><button type="button" class="pill ghost" id="school-close">Close</button><p role="status" id="school-auth-status"></p><a id="school-legacy" href="https://clairethebrand.github.io/automation-school/">Open the existing course</a></form>';
+document.body.append(accessDialog);
+accessDialog.querySelector('#school-close').onclick=()=>accessDialog.close();
+accessDialog.querySelector('form').onsubmit=async event=>{
+  event.preventDefault();
+  if(!access.client)return;
+  const form=event.currentTarget, button=form.querySelector('[type=submit]');
+  button.disabled=true;
+  const redirect=new URL(location.pathname,location.origin);
+  if(access.target)redirect.searchParams.set('module',access.target);
+  try {
+    const {error}=await access.client.auth.signInWithOtp({email:new FormData(form).get('email'),options:{emailRedirectTo:redirect.href}});
+    authStatus(error?'Could not send a link. Please try again.':'Check your inbox for your sign-in link.');
+  }catch{authStatus('Could not send a link. Please try again.');}
+  finally{button.disabled=false;}
+};
+const authStatus=message=>accessDialog.querySelector('#school-auth-status').textContent=message;
+function requireAccess(id){
+  if(access.user&&access.ready)return true;
+  access.target=id;
+  accessDialog.querySelector('[type=submit]').disabled=!access.client;
+  accessDialog.querySelector('#school-legacy').hidden=!!access.client;
+  authStatus(access.client?(access.user?'Loading account progress. Try again in a moment.':''):'Account sign-in is being set up. The existing course is available below.');
+  if(!accessDialog.open)accessDialog.showModal();
+  return false;
+}
+async function loadSchoolAccount(session){
+  const id=session?.user?.id||null;
+  if(id===access.user?.id&&access.ready)return;
+  const epoch=++access.epoch;
+  access.ready=false; access.user=session?.user||null; store=blankProgress();
+  if(id){
+    const {data,error}=await access.client.from('school_progress').select('state').eq('user_id',id).maybeSingle();
+    if(epoch!==access.epoch)return;
+    if(error){authStatus('Unable to load progress. Please reload to try again.');return;}
+    if(data?.state)store={...blankProgress(),...data.state};
+  }else if(current==='course'){current='learn';setHash();}
+  access.ready=true;
+  if(id&&accessDialog.open)accessDialog.close();
+  render(undefined,true);
+  const incoming=new URL(location.href).searchParams.get('module');
+  const target=incoming||access.target;
+  if(id&&target&&MODS.some(module=>module.id===target))goCourse(target,null);
+  document.getElementById('school-account').textContent=id?'Sign out':'Sign in';
+}
+async function configureSchool(){
+  try{
+    const config=window.ERCLAR_SCHOOL;
+    if(!config?.url||!config?.key)return;
+    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    access.client=createClient(config.url,config.key);
+    access.client.auth.onAuthStateChange((_event, session)=>{setTimeout(()=>loadSchoolAccount(session).catch(()=>authStatus('Unable to load progress. Please reload.')),0);});
+  }catch{authStatus('Sign-in could not load. Please reload to try again.');}
+}
+
+const save=()=>{
+  if(!access.user||!access.ready)return;
+  const id=access.user.id, epoch=access.epoch, state=structuredClone(store);
+  access.pending=access.pending.catch(()=>{}).then(async()=>{
+    if(access.epoch!==epoch)return;
+    const status=document.getElementById('school-sync');
+    status.textContent='Saving progress…';
+    try{
+      const {error}=await access.client.from('school_progress').upsert({user_id:id,state},{onConflict:'user_id'});
+      if(access.epoch===epoch)status.textContent=error?'Progress could not be saved. Check your connection and try again.':'Progress saved.';
+    }catch{if(access.epoch===epoch)status.textContent='Progress could not be saved. Check your connection and try again.';}
+  });
+};
+
+/* ---------- derived data ---------- */
+const MODS = DATA.modules;
+const weekTitle = i => { const m = /<strong>(.*?)<\/strong>/.exec(DATA.calendar[i].watch); return m ? m[1] : ''; };
+const totalHours = DATA.calendar.reduce((s,w)=> s + (parseInt(w.time,10)||0), 0);
+const typeOf = href => /youtube\.com\/playlist/.test(href) ? 'Playlist' : (/youtube\.com\/watch|youtu\.be/.test(href) ? 'Video' : 'Reading');
+const KIND_ICON = {Overview:'doc', Video:'play', Playlist:'play', Reading:'doc', Build:'tool'};
+const LESSON_CACHE = {};
+function lessonsOf(m){
+  if (LESSON_CACHE[m.id]) return LESSON_CACHE[m.id];
+  const list = [{key:'o', group:'Overview', kind:'Overview', title:'Module overview'}];
+  m.lessons.forEach((l,i) => list.push({key:'l'+i, group: l.group==='best' ? 'Best pick' : 'Backups', kind:typeOf(l.href), title:l.title, href:l.href, meta:l.meta, prefix:l.prefix, note:l.note}));
+  list.push({key:'p', group:'Build', kind:'Build', title:'Build it yourself'});
+  return (LESSON_CACHE[m.id] = list);
+}
+const isDone = (m, key) => !!store.l[m.id + ':' + key];
+function courseProgress(m){ const ls = lessonsOf(m); const n = ls.filter(l => isDone(m, l.key)).length; return {n, total: ls.length, pct: Math.round(n / ls.length * 100)}; }
+const moduleComplete = m => { const c = courseProgress(m); return c.n === c.total; };
+const doneModules = () => MODS.filter(moduleComplete).length;
+function moduleState(m){
+  if (moduleComplete(m)) return 'complete';
+  const i = MODS.indexOf(m);
+  if (i === 0 || store.u || courseProgress(m).n > 0 || moduleComplete(MODS[i-1])) return 'available';
+  return 'locked';
+}
+function ago(ts){
+  if (!ts) return 'Completed';
+  const d = Math.floor((Date.now() - ts) / 86400000);
+  if (d <= 0) return 'Last studied today';
+  if (d === 1) return 'Last studied yesterday';
+  if (d < 7) return 'Last studied ' + d + ' days ago';
+  const w = Math.floor(d / 7); return 'Last studied ' + w + ' week' + (w === 1 ? '' : 's') + ' ago';
+}
+const durOf = L => { const m = /^(\d{1,2}:\d{2}(?::\d{2})?|\d+ min)\b/.exec(L.meta || ''); return m ? m[1] : ''; };
+const hostOf = href => { try { return new URL(href).hostname.replace(/^www\./,''); } catch(e){ return href; } };
+
+/* ---------- logo ---------- */
+const LOGO = `<a class="logo" href="#home" data-go="home" aria-label="Automation School home">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4333AC"/><stop offset=".6" stop-color="#5C44E8"/><stop offset="1" stop-color="#4478E2"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M11 13h8a3 3 0 0 1 3 3v1a3 3 0 0 0 3 3h4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M11 27h8a3 3 0 0 0 3-3v-1" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="11" cy="13" r="3" fill="#fff"/><circle cx="11" cy="27" r="3" fill="#fff" opacity=".85"/><circle cx="29" cy="20" r="3.6" fill="#fff"/></svg>
+<span>automation<small>school</small></span></a>`;
+
+/* ---------- shell ---------- */
+let current = 'home';
+const NAV = [
+  {label:'Learn', routes:['learn','course','plan','projects','certificate'], items:[
+    {t:'Automation Academy', go:'learn'},
+    {t:'Certificate', go:'certificate'},
+    {t:'16 week plan', go:'plan'},
+    {t:'Practice projects', go:'projects'}]},
+  {label:'Grow', routes:[], items:[
+    {t:'n8n Academy', href:'https://learn.n8n.io/'},
+    {t:'Make Academy', href:'https://academy.make.com/bundles/make-basics'},
+    {t:'n8n templates', href:'https://n8n.io/workflows/'}]},
+  {label:'Impact', routes:['sources'], items:[
+    {t:'How we verify', go:'sources', anchor:'tests'},
+    {t:'Verification log', go:'sources', anchor:'log'}]}
+];
+function header(){
+  const groups = NAV.map(g => {
+    const active = g.routes.includes(current);
+    const items = g.items.map(i => i.href
+      ? `<a href="${i.href}">${esc(i.t)}</a>`
+      : `<a href="#${i.go}" data-go="${i.go}" ${i.anchor?`data-anchor="${i.anchor}"`:''}>${esc(i.t)}</a>`).join('');
+    return `<div class="nav-group"><button class="nav-btn" type="button" aria-haspopup="true" aria-expanded="false" ${active?'aria-current="page"':''} data-toggle>${g.label}</button><div class="menu">${items}</div></div>`;
+  }).join('');
+  const learnish = current === 'learn' || current === 'course' || current === 'certificate';
+  const right = learnish
+    ? `<a class="uchip" href="#learn" data-go="learn" data-anchor="progress"><span class="uav">${svgIcon('user')}</span><span class="uname">My progress</span></a>`
+    : `<a class="pill hide-sm" href="#learn" data-go="learn" data-anchor="progress">My progress</a><a class="pill hide-sm" href="#plan" data-go="plan">Start your journey</a>`;
+  return `<header class="site-header"><div class="wrap bar">${LOGO}
+    <nav class="nav" id="nav" aria-label="Main">${groups}</nav>
+    <div class="head-cta">${right}
+    <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>`;
+}
+function footerSimple(){
+  return `<footer class="footer simple"><div class="wrap"><hr class="fhr"><div class="flinks"><a href="#home" data-go="home">Home</a><span>&bull;</span><a href="#learn" data-go="learn">All courses</a><span>&bull;</span><a href="#sources" data-go="sources">How we verify</a></div></div></footer>`;
+}
+function footer(){
+  return `<footer class="footer"><div class="wrap">
+    <div class="fgrid">
+      <div><h2>A clear 16 week plan and the best free resources for each step</h2>
+      <p class="fp">Whether you are starting from zero or already click around in Zapier, you get one path from your first workflow to automations that run in production.</p></div>
+      <div><h4>Automation School</h4><ul>
+        <li><a href="#home" data-go="home">Home</a></li><li><a href="#learn" data-go="learn">Course directory</a></li><li><a href="#plan" data-go="plan">16 week plan</a></li><li><a href="#projects" data-go="projects">Practice projects</a></li><li><a href="#sources" data-go="sources">How we verify</a></li></ul></div>
+      <div><h4>Official sources</h4><ul>
+        <li><a href="https://learn.n8n.io/">n8n Academy</a></li><li><a href="https://docs.n8n.io/">n8n documentation</a></li><li><a href="https://academy.make.com/bundles/make-basics">Make Academy</a></li><li><a href="https://n8n.io/workflows/">n8n workflow templates</a></li></ul></div>
+    </div>
+    <div class="fine"><span>Compiled on 2 October 2026. View and like counts change daily, so treat them as a guide.</span><span>&copy; 2026 Automation School. All rights reserved.</span></div>
+    <div class="wordmark" aria-hidden="true">automation school</div>
+  </div></footer>`;
+}
+
+/* ---------- pages ---------- */
+const SWIRL = `<svg class="swirl" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 420C120 300 260 240 330 300s-30 120-90 90 20-180 190-150 260 220 420 190 200-120 300-60 190 120 280 40" fill="none" stroke="#7a1fb0" stroke-opacity=".55" stroke-width="3"/></svg>`;
+
+function pageHome(){
+  const pl = PILLARS.map((p,i)=>`<li><button type="button" data-pillar="${i}" aria-pressed="${i===0}">${esc(p.name)}</button></li>`).join('');
+  const stops = [[0,'Week 1','8%','4%'],[4,'Week 5','52%','20%'],[7,'Week 8','6%','38%'],[8,'Week 9','50%','54%'],[13,'Week 14','8%','70%'],[15,'Week 16','50%','86%']]
+    .map(([i,w,x,y])=>`<div class="stop" style="left:${x};top:${y}"><b>${w}</b>${esc(weekTitle(i))}</div>`).join('');
+  const checks = [
+    ['Free and public','The live page shows it as public with no subscription needed. Where creators mention paid communities, they are optional.'],
+    ['Real engagement','We checked views and like counts on the live page. Videos with high views but almost no likes were flagged or left out.'],
+    ['Clear teaching','For key videos we read the transcript and description to confirm they explain concepts from scratch rather than assuming knowledge.'],
+    ['Independent signals','We looked at what learners recommend in r/n8n threads and course roundups.']
+  ].map(([t,d])=>`<div class="ccard"><b>${t}</b>${d}</div>`).join('');
+  return `
+  <section class="hero"><div class="wrap">
+    <h1>Learn AI Automation for Free, From First Workflow to <span class="accent">Production</span></h1>
+    <p class="lede">A 16 week plan built only from free resources. Start with n8n, then add Make, Zapier, Docker self-hosting, AI agents, RAG, MCP and scaling. Every pick is checked, and every module ends with something you build.</p>
+    <div class="stats"><div class="stat"><b>${MODS.length-1}</b><span>Modules</span></div><div class="stat"><b>${DATA.calendar.length}</b><span>Weeks</span></div><div class="stat"><b>${DATA.projects.length}</b><span>Projects</span></div></div>
+    <a class="pill lg" href="#plan" data-go="plan">Start Your Journey</a>
+  </div></section>
+  <section class="tools-row"><div class="wrap"><p>You will learn with these free tools and platforms</p>
+    <div class="chips"><span class="tchip">n8n</span><span class="tchip">Make</span><span class="tchip">Zapier</span><span class="tchip">Docker</span><span class="tchip">Ollama</span><span class="tchip">MCP</span></div></div></section>
+
+  <section class="deep pillars">${SWIRL}<div class="wrap" style="position:relative">
+    <div class="eyebrow">Step by step guide</div>
+    <h2 style="margin-top:14px;max-width:640px">Learn comprehensively with our <span class="accent">Pillars</span>, built to take you from first workflow to production</h2>
+    <div class="grid"><ul class="plist" id="plist">${pl}</ul><div class="pcard" id="pcard"></div></div>
+  </div></section>
+
+  <section class="benefits"><div class="wrap">
+    <h2>Less searching. More building.<br><span class="accent">Free to learn.</span></h2>
+    <p class="sub">We sift through hours of tutorials so you do not have to. You get the best free lesson for each topic, a backup if it does not click, and a project to build straight away.</p>
+    <div class="bgrid">
+      <div class="bcard"><div class="bhead"><span class="bico">${svgIcon('cal')}</span><h3>A clear weekly plan</h3></div><p>Each week lists what to watch, what to build and how to know you are ready to move on. Plan on 5 to 8 hours a week.</p></div>
+      <div class="bcard"><div class="bhead"><span class="bico">${svgIcon('flow')}</span><h3>Build as you learn</h3></div><p>Twelve practice projects come with importable workflow templates for n8n, Make and Zapier, plus a pass mark for the capstone.</p></div>
+      <div class="bcard"><div class="bhead"><span class="bico">${svgIcon('shield')}</span><h3>Links we checked</h3></div><p>Videos, academies and docs are free to access. The verification log shows the views, likes and checks behind each pick.</p></div>
+    </div></div></section>
+
+  <section class="deep checks">${SWIRL}<div class="wrap" style="position:relative">
+    <h2>We check before we recommend.</h2><p style="margin-top:10px;color:var(--on-deep-muted);font-size:18px">Every video had to pass four tests before it went in.</p>
+    <div class="cgrid">${checks}</div>
+    <div class="cnote"><b>What we could not check.</b> YouTube does not let scrapers read the comment section, so we could not read the comments on each video. Skim the top comments yourself before sharing any video widely.</div>
+  </div></section>
+
+  <section class="roadmap"><div class="wrap rgrid">
+    <div><h2>Explore the 16 week <span class="accent">automation roadmap</span></h2>
+      <p>Work through the weeks in order. You move from your first n8n workflow to Make and Zapier, then self-hosting, AI agents, scaling and a capstone project for your portfolio.</p>
+      <a class="pill lg" href="#plan" data-go="plan">See the weekly plan</a></div>
+    <div class="road">
+      <svg viewBox="0 0 460 515" aria-hidden="true"><path d="M60 20C330 10 420 90 300 150S40 160 70 250s330 40 330 120-220 60-250 130" fill="none" stroke="#C9A3E6" stroke-width="30" stroke-linecap="round" opacity=".7"/><path d="M60 20C330 10 420 90 300 150S40 160 70 250s330 40 330 120-220 60-250 130" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="12 14" stroke-linecap="round"/></svg>
+      ${stops}</div></div></section>
+
+  <section class="deep cta">${SWIRL}<div class="wrap" style="position:relative"><h2>Ready to build your first workflow?</h2><p>Open Module 1, watch the best free lesson and ship something this week. Sign in to save your progress to your account.</p>
+    <a class="pill lg" href="#course-1" data-course="1">Start Module 1</a></div></section>`;
+}
+
+function ring(pct){
+  const r = 15, c = 2 * Math.PI * r;
+  return `<svg class="ring" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="${pct}% complete"><circle cx="18" cy="18" r="${r}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3"/><circle cx="18" cy="18" r="${r}" fill="none" stroke="#10B981" stroke-width="5" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${pct}%</text></svg>`;
+}
+function pageLearn(){
+  const cards = MODS.map((m,i)=>{
+    const st = moduleState(m), pr = courseProgress(m);
+    const topics = (m.topics || []).map(t => `<li>${esc(t)}</li>`).join('');
+    let act;
+    if (st === 'complete') act = `<div class="mact"><button class="mbtn green" type="button" data-course="${m.id}">Review module ${svgIcon('arrow')}</button>${ring(100)}</div><div class="last">${esc(ago(store.t[m.id]))}</div>`;
+    else if (st === 'locked') act = `<div class="mact"><span class="mbtn locked" role="button" aria-disabled="true" tabindex="-1" title="Finish the previous module to unlock">${svgIcon('lock')} Locked ${svgIcon('arrow')}</span></div>`;
+    else act = `<div class="mact"><button class="mbtn white" type="button" data-course="${m.id}">${pr.n ? 'Continue module' : 'Start module'} ${svgIcon('arrow')}</button></div>${pr.n ? `<div class="mprog"><div class="mtrack"><div class="mfill" style="width:${pr.pct}%"></div></div><span>${pr.n} of ${pr.total} lessons</span></div>` : ''}`;
+    return `<article class="mcard ${st}" data-card ${st==='locked' ? 'aria-disabled="true" title="Finish the previous module to unlock"' : ''}>
+      ${st==='complete' ? `<span class="badge-ok" aria-label="Completed">${svgIcon('check')}</span>` : ''}
+      <div class="mico">${svgIcon(MOD_ICON[i])}</div><div class="mdiv"></div>
+      <h3>${esc(m.title)}</h3><ul>${topics}</ul>${act}</article>`;
+  }).join('');
+  return `
+  <section class="page-hero"><div class="wrap"><h1>Your First Steps into <span class="accent">AI Automation</span></h1>
+    <p>Learn the essentials and gain the confidence to build, run and scale automations with free resources.</p></div></section>
+  <section class="deep band" style="padding-block:72px 96px">${SWIRL}<div class="wrap" style="position:relative">
+    <div class="eyebrow">Automation roadmap</div>
+    <h2 style="margin-top:14px;max-width:760px">Roadmap for Beginners: A Simple Guide to AI Automation</h2>
+    <div class="progress-card" id="progress" aria-live="polite">${progressInner()}</div>
+    <button class="openall" type="button" id="openall">${store.u ? 'Lock modules in order again' : 'Want to skip ahead? Unlock all modules'}</button>
+    <div class="road-wrap" id="roadwrap"><svg class="path" id="pathsvg" aria-hidden="true"></svg><div class="mgrid" id="mgrid">${cards}</div></div>
+  </div></section>
+  <section class="howto"><div class="wrap">
+    <h2>Which tool should I learn first?</h2><p class="sub">Work through the weeks in order. The videos teach, but the projects are where it sticks.</p>
+    <div class="order">
+      <div class="ocard"><div class="n">1</div><h3>n8n first</h3><p>It scales from tiny workflows to very large ones, has a free self-hosted edition, and has the best free training.</p></div>
+      <div class="ocard"><div class="n">2</div><h3>Make and Zapier second</h3><p>Many businesses already use them, and each takes only a few days once you know n8n.</p></div>
+      <div class="ocard"><div class="n">3</div><h3>Docker once you are comfortable</h3><p>It is the key to self-hosting. Do not start there.</p></div>
+    </div>
+    <div class="golden"><b>The golden rule.</b> Watch a lesson, then immediately build something with it. If you only watch, you will forget most of it within a week.</div>
+  </div></section>
+  <section class="deep cta">${SWIRL}<div class="wrap" style="position:relative">
+    <svg class="arrows" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#4478E2" stroke-width="2.2" stroke-linecap="round"><path d="M250 210c-30-30-10-70 20-60s30 50 0 60M262 214l-14 6 2-16"/><path d="M760 120c20-24 54-22 66 6M818 122l10 12 12-10"/><path d="M742 230c18 22 52 26 68 4M748 226l-4 14 16-2"/><path d="M505 262v16M497 270h16"/></g></svg>
+    <h2>Build something this week</h2><p>Pick the next module, watch the best free lesson, and ship the project that goes with it.</p>
+    <a class="pill lg" href="#projects" data-go="projects">Open practice projects</a></div></section>`;
+}
+function progressInner(){
+  const mods = doneModules(); let n = 0, t = 0;
+  MODS.forEach(m => { const c = courseProgress(m); n += c.n; t += c.total; });
+  const pct = Math.round(n / t * 100);
+  return `<div class="row"><span class="lab">Program progress</span><span class="pct">${pct}%</span></div><div class="track"><div class="fill" style="width:${pct}%"></div></div><small>${mods} of ${MODS.length} modules complete &middot; ${n} of ${t} topics</small>${certButton()}`;
+}
+function certButton(){
+  if (certEligible()) return `<a class="certbtn" href="#certificate" data-go="certificate">${store.c.gen ? 'View your certificate' : 'Generate certificate'} ${svgIcon('arrow')}</a>`;
+  return `<span class="certbtn locked" role="button" aria-disabled="true" tabindex="-1" title="Complete all ${MODS.length} modules to unlock">${svgIcon('lock')} Generate certificate</span>`;
+}
+
+/* ---------- module page and lesson player ---------- */
+function projectCards(m){
+  return m.projects.map(n => DATA.projects.find(p => p.project.indexOf('P'+n+'.') === 0)).filter(Boolean).map(p =>
+    `<div class="box pjbox"><h3>${esc(p.project)}</h3><div class="meta"><span>${esc(p.tool)}</span><span>Skill: ${esc(p.skill)}</span></div><div class="rich">${p.templates}</div></div>`).join('');
+}
+function creatorsOf(m, list){
+  const map = new Map();
+  (list || m.lessons).forEach(l => { const c = l.creator || 'Other sources'; if (!map.has(c)) map.set(c, []); map.get(c).push(l); });
+  return [...map.entries()];
+}
+function creatorRow(entry){
+  const name = entry[0], ls = entry[1];
+  const ini = name === 'Other sources' ? 'OS' : name.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  const links = ls.slice(0, 4).map(l => { const yt = /youtube\.com|youtu\.be/.test(l.href);
+    return `<a class="${yt ? 'yt' : ''}" href="${esc(l.href)}" aria-label="${esc(l.title)}" title="${esc(l.title)}">${svgIcon(yt ? 'yt' : 'globe')}</a>`; }).join('');
+  return `<div class="creator"><span class="avatar" aria-hidden="true">${esc(ini)}</span><span class="cname">${esc(name)}</span><span class="clinks">${links}</span></div>`;
+}
+function feedbackHtml(key){
+  const f = store.f[key] || {r:0, a:'', b:''};
+  const stars = [1,2,3,4,5].map(n => `<button type="button" class="${n <= f.r ? 'on' : ''}" data-star="${n}" aria-label="${n} star${n === 1 ? '' : 's'}" aria-pressed="${n <= f.r}">${starSvg()}</button>`).join('');
+  return `<div class="fbwrap"><h2>Give a feedback</h2><form class="fb" id="fbform" data-fb="${esc(key)}" novalidate>
+    <label class="q" id="q1">How would you rate the overall quality of this course?</label><div class="stars" role="group" aria-labelledby="q1">${stars}</div>
+    <label class="q" for="fba">What did you find most valuable about this course?</label><textarea id="fba" name="a" placeholder="All suggestions are welcome">${esc(f.a)}</textarea>
+    <label class="q" for="fbb">How can we improve this course to better meet your needs?</label><textarea id="fbb" name="b" placeholder="All suggestions are welcome">${esc(f.b)}</textarea>
+    <button class="submit" type="submit">Give Feedback</button><p class="fbmsg" id="fbmsg" role="status"></p></form></div>`;
+}
+const thumbOf = m => `<span class="thumb">${svgIcon(MOD_ICON[MODS.indexOf(m)])}</span>`;
+
+function courseLanding(m){
+  const mi = MODS.indexOf(m), ls = lessonsOf(m), pr = courseProgress(m);
+  const nextIdx = ls.findIndex(l => !isDone(m, l.key)), startIdx = nextIdx === -1 ? 0 : nextIdx;
+  const best = m.lessons.filter(l => l.group === 'best').length, back = m.lessons.length - best;
+  const label = pr.n === 0 ? 'Start First Lesson' : (pr.n === pr.total ? 'Review the course' : 'Continue where you left off');
+  const rows = ls.map((l, i) => `<button class="crow" type="button" data-lesson="${i}">${svgIcon(KIND_ICON[l.kind])}<span>${esc(l.title)}</span><span class="dur">${esc(durOf(l))}</span></button>`).join('');
+  const learn = m.topics.map(t => `<li>${badgeSvg()}<span>${esc(t)}</span></li>`).join('');
+  const srcs = creatorsOf(m).map(creatorRow).join('');
+  const prev = MODS[mi - 1], next = MODS[mi + 1];
+  const pnItem = (x, dir) => {
+    if (!x) return '<span></span>';
+    const locked = moduleState(x) === 'locked';
+    const attrs = locked ? 'disabled aria-disabled="true" title="Finish the previous module to unlock"' : `data-course="${x.id}"`;
+    return `<button class="pnitem ${dir}" type="button" ${attrs}>${dir === 'prev' ? '<span class="ch">&lsaquo;</span>' : ''}${thumbOf(x)}<span>${esc(x.title)}</span>${dir === 'next' ? '<span class="ch">&rsaquo;</span>' : ''}</button>`;
+  };
+  return `<section class="cpage"><div class="wrap">
+    <div class="crumbs"><button class="back2" type="button" data-go="learn">Learn &rsaquo;</button></div>
+    <div class="banner">${SWIRL}<h1>${esc(m.title)}</h1></div>
+    <div class="mbody"><div class="mleft">
+      <h2>About this course</h2>
+      <p>${esc(strip(m.goal))}</p>
+      <p>This module has ${ls.length} lessons: an overview, ${best} best pick${best === 1 ? '' : 's'}, ${back} backup${back === 1 ? '' : 's'} and a practice build. ${esc(m.free_text)}</p>
+      <h2 style="margin-top:26px">What you'll learn</h2>
+      <ul class="learnlist">${learn}</ul>
+      <div class="ccard2"><div class="chead">Curriculum</div>${rows}</div>
+      <button class="cta2" type="button" data-lesson="${startIdx}"><span>${label}</span>${svgIcon('arrow')}</button>
+      ${feedbackHtml('mod:' + m.id)}
+      <div class="pn">${pnItem(prev, 'prev')}${pnItem(next, 'next')}</div>
+    </div>
+    <aside class="aside2">
+      <div class="sumcard"><div class="thumb">${svgIcon(MOD_ICON[mi])}</div><div class="sumbody"><div class="lcount">${badgeSvg()}<span>${ls.length} Lessons</span></div><button class="enroll" type="button" data-lesson="${startIdx}">${pr.n === 0 ? 'Start course' : (pr.n === pr.total ? 'Review course' : 'Continue course')}</button></div></div>
+      <div class="srcs"><h3>Content sources</h3><p>These lessons come from the creators below. Each icon opens one of their resources, so please support their work.</p>${srcs}</div>
+    </aside></div></div></section>`;
+}
+
+function embedSrc(href){
+  try { const u = new URL(href), base = 'https://www.youtube-nocookie.com/embed/';
+    const ok = /^[\w-]+$/, short = u.hostname === 'youtu.be';
+    if (!short && !/(^|\.)youtube\.com$/.test(u.hostname)) return '';
+    const v = short ? u.pathname.slice(1) : u.searchParams.get('v'), list = u.searchParams.get('list');
+    if (v && ok.test(v)) return base + v + '?rel=0';
+    if (list && ok.test(list)) return base + 'videoseries?list=' + list;
+  } catch(e){}
+  return '';
+}
+function lessonBody(m, L){
+  if (L.kind === 'Overview') {
+    const best = m.lessons.filter(l => l.group === 'best').length, back = m.lessons.length - best;
+    return `<div class="lbody"><h2>Goal</h2><p>${esc(strip(m.goal))}</p>
+      <h2>How this module works</h2><ul>
+        <li>Start with the best pick (${best} lesson${best === 1 ? '' : 's'}).</li>
+        ${back ? `<li>Use the ${back} backup${back === 1 ? '' : 's'} if you want a second explanation.</li>` : ''}
+        <li>Finish with the last lesson, where you build it yourself.</li></ul>
+      <h2>Free access</h2><p>${esc(m.free_text)}</p></div>`;
+  }
+  if (L.kind === 'Build') {
+    const pj = projectCards(m);
+    return `<div class="lbody"><div class="lnote" style="margin-top:0"><b>Your build</b>${esc(m.practice_text)}</div>
+      ${pj ? `<h2>Ready-made templates</h2><p style="color:var(--muted);font-size:16px">These are community built templates. Open each one, read the setup notes and test with dummy data. Each needs your own accounts and credentials, and some use paid services.</p>${pj}` : ''}
+      <div style="margin-top:20px"><button class="pill ghost" type="button" data-go="projects">Open all practice projects</button></div></div>`;
+  }
+  const meta = [L.prefix, L.meta].filter(Boolean).join(' · ');
+  const yt = /youtube\.com|youtu\.be/.test(L.href);
+  const src = embedSrc(L.href);
+  const media = src
+    ? `<div class="vframe"><iframe sandbox="allow-scripts allow-same-origin allow-presentation" src="${esc(src)}" title="${esc(L.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="pnote">Watch here, then mark the lesson complete.</p>`
+    : L.kind === 'Reading'
+    ? `<a class="reader" href="${esc(L.href)}"><span class="rico">${svgIcon('doc')}</span><span class="t"><b>${esc(hostOf(L.href))}</b><small>Use your Back button to return</small></span><span class="pill">Open resource</span></a>`
+    : `<a class="player" href="${esc(L.href)}" aria-label="${esc(L.title)}, opens ${yt ? 'on YouTube' : 'the resource'}"><span class="pk">${L.kind}</span><span class="play">${svgIcon('play').replace('fill="none"', 'fill="currentColor"')}</span><span class="ptitle">${esc(L.title)}</span><span class="pwatch">${yt ? 'Watch on YouTube' : 'Open resource'}</span></a><p class="pnote">${yt ? 'Videos open on YouTube in a new tab. Come back here to mark the lesson complete.' : 'This opens in a new tab.'}</p>`;
+  return `${media}${meta ? `<p class="lmeta">${esc(meta)}</p>` : ''}${L.note ? `<div class="lnote"><b>Why this pick</b>${esc(L.note)}</div>` : ''}`;
+}
+
+function lessonView(m, idx){
+  const ls = lessonsOf(m), mi = MODS.indexOf(m);
+  idx = Math.min(Math.max(idx, 0), ls.length - 1); cur.lesson = idx;
+  const L = ls[idx], pr = courseProgress(m), done = isDone(m, L.key);
+  const next = ls[idx + 1], prev = ls[idx - 1];
+  let up;
+  if (next) up = `<button class="upbtn" type="button" data-lesson="${idx + 1}"><span><small>Up next</small><b>${esc(next.title)}</b></span>${svgIcon('arrow')}</button>`;
+  else { const nm = MODS[mi + 1];
+    up = nm ? `<button class="upbtn" type="button" data-course="${nm.id}"><span><small>Next module</small><b>${esc(nm.title)}</b></span>${svgIcon('arrow')}</button>`
+            : `<button class="upbtn" type="button" data-go="learn"><span><small>You reached the end</small><b>Back to the academy</b></span>${svgIcon('arrow')}</button>`; }
+  const side = ls.map((l, i) => `<li><button class="citem" type="button" data-lesson="${i}" ${i === idx ? 'aria-current="true"' : ''}>${svgIcon(KIND_ICON[l.kind])}<span>${esc(l.title)}</span>${isDone(m, l.key) ? `<span class="ck">${svgIcon('check')}</span>` : '<span></span>'}</button></li>`).join('');
+  const doneUi = done
+    ? `<span class="donechip">${svgIcon('check').replace('<svg ', '<svg width="16" height="16" ')} Completed</span><button class="pill ghost" id="lcomplete" type="button" data-mod="${esc(m.id)}" data-key="${L.key}">Undo</button>`
+    : `<button class="pill" id="lcomplete" type="button" data-mod="${esc(m.id)}" data-key="${L.key}">Mark lesson complete</button>`;
+  const srcList = (L.kind === 'Overview' || L.kind === 'Build') ? creatorsOf(m) : [[L.creator || 'Other sources', [L]]];
+  return `<section class="lessonpage"><div class="wrap">
+    <div class="crumbs"><button class="back2" type="button" data-go="learn">Learn &rsaquo;</button><button class="crumb-mod" type="button" data-course="${esc(m.id)}">${esc(m.title)}</button></div>
+    <div class="lgrid">
+      <aside class="curr" aria-label="Curriculum"><h2>Curriculum</h2><ol class="clist">${side}</ol></aside>
+      <div class="lmain">
+        <div class="upnext"><div class="uprow"><span>Module ${mi + 1} of ${MODS.length} &middot; Topic ${pr.n} of ${pr.total}</span><span class="pctg">${pr.pct}%</span></div><div class="ptrack"><div class="pfill" style="width:${pr.pct}%"></div></div>${up}</div>
+        <article class="lcard"><h1>${esc(L.title)}</h1>${lessonBody(m, L)}
+          <div class="lact">${doneUi}<span class="sp"></span>
+            ${prev ? `<button class="pill ghost" type="button" data-lesson="${idx - 1}">Previous</button>` : ''}
+            ${next ? `<button class="pill ghost" type="button" data-lesson="${idx + 1}">Next lesson</button>` : ''}</div>
+        </article>
+        <section class="srcbig"><h2>Creator and course source</h2><p>This lesson uses the work of the creators below. Please support them through the links.</p>${srcList.map(creatorRow).join('')}</section>
+        ${feedbackHtml('les:' + m.id + ':' + L.key)}
+      </div>
+    </div></div></section>`;
+}
+function pageCourse(){
+  const m = MODS.find(x => x.id === cur.mod);
+  if (!m || moduleState(m) === 'locked') { current = 'learn'; cur = {mod:null, lesson:null}; try { location.hash = 'learn'; } catch(e){} return pageLearn(); }
+  return cur.lesson === null ? courseLanding(m) : lessonView(m, cur.lesson);
+}
+
+function splitTitle(html){
+  const m = /^<p><strong>(.*?)<\/strong><\/p>/.exec(html);
+  return m ? [m[1], html.slice(m[0].length)] : ['', html];
+}
+function pageWeeks(){
+  const items = DATA.calendar.map((w,i)=>{
+    const [title, rest] = splitTitle(w.watch);
+    const done = !!store.w[w.wk];
+    return `<div class="week"><div class="wnum"><span><small>Wk</small>${esc(w.wk)}</span></div>
+      <div class="wcard ${done?'done':''}"><div class="whead"><h3>${title}</h3><span class="time">${esc(w.time)}</span></div>
+      <div class="wcols"><div><h4>Watch and read</h4><div class="rich">${rest}</div></div><div><h4>Build</h4><div class="rich">${w.build}</div></div></div>
+      <div class="check-line"><div><b>Checkpoint:</b> ${w.check}</div><label class="tgl"><input type="checkbox" data-week="${esc(w.wk)}" ${done?'checked':''}> Week done</label></div></div></div>`;
+  }).join('');
+  const dn = DATA.calendar.filter(w=>store.w[w.wk]).length;
+  return `<section class="page-hero"><div class="wrap"><h1>Sixteen weeks. <span class="accent">Five to eight hours</span> a week.</h1>
+    <p>Hours are watching plus building. Video lengths are rounded. If a week feels too heavy, take two weeks. Finishing is better than rushing.</p>
+    <div class="summary"><span class="sum"><b>${DATA.calendar.length}</b> weeks</span><span class="sum"><b>${totalHours}</b> hours in total</span><span class="sum" id="weeksum"><b>${dn}</b> of ${DATA.calendar.length} weeks done</span></div></div></section>
+    <section class="section"><div class="wrap"><div class="weeks">${items}</div></div></section>`;
+}
+
+function pageProjects(){
+  const items = DATA.projects.map((p,i)=>{
+    const done = !!store.p[i];
+    return `<div class="proj ${done?'done':''}"><input type="checkbox" id="pj${i}" data-proj="${i}" ${done?'checked':''} aria-label="Mark ${esc(p.project)} done">
+      <div style="min-width:0"><h3><label for="pj${i}">${esc(p.project)}</label></h3>
+      <div class="meta"><span>${esc(p.tool)}</span><span>Skill: ${esc(p.skill)}</span></div><div class="rich">${p.templates}</div></div></div>`;
+  }).join('');
+  const dn = DATA.projects.filter((p,i)=>store.p[i]).length;
+  return `<section class="page-hero"><div class="wrap"><h1>Twelve projects that make the <span class="accent">skills stick</span></h1>
+    <p>Tick each box when your version runs. The links go to ready-made workflow templates you can import and adapt.</p>
+    <div class="summary"><span class="sum" id="projsum"><b>${dn}</b> of ${DATA.projects.length} projects done</span></div></div></section>
+    <section class="section"><div class="wrap">
+      <div class="notice"><b>Read this first</b>These are community-built templates published on n8n, Make and Zapier. They have not been executed here. Each needs your own accounts and credentials, and some use paid services (for example OpenAI). Always open the template, read the setup notes, and test with dummy data. Use free tiers where you can.</div>
+      <div class="pgrid">${items}</div>
+      <div class="pass"><h3>Capstone pass mark (P12)</h3><ul>
+        <li>Uses at least one sub-workflow and one AI agent or RAG step.</li><li>Has a global error workflow that alerts you.</li><li>Runs on your own self-hosted n8n with Postgres and a backup.</li><li>Has a README that a stranger could follow.</li></ul></div>
+    </div></section>`;
+}
+
+function pageSources(){
+  const rows = DATA.verification.map(r=>`<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td class="num">${esc(r[2])}</td><td class="num">${esc(r[3])}</td><td class="num">${esc(r[4])}</td><td>${esc(r[5])}</td></tr>`).join('');
+  return `<section class="page-hero"><div class="wrap"><h1>How we choose and <span class="accent">check resources</span></h1>
+    <p>Compiled on 2 October 2026 with Claude. Links were checked live with Firecrawl on that date.</p></div></section>
+  <section class="section" id="tests"><div class="wrap"><h2>Four tests every video passes</h2><p class="lead">A resource only goes in if it is free and public, has real engagement, teaches clearly and is recommended by learners.</p>
+    <div class="two">
+      <div class="box"><h3>Free and public</h3><p>The live page shows it as public with no subscription needed. Where creators mention paid communities, they are optional.</p></div>
+      <div class="box"><h3>Real engagement</h3><p>Views and like counts were checked on the live page. Videos with high views but almost no likes were flagged or left out.</p></div>
+      <div class="box"><h3>Clear teaching</h3><p>For key videos the transcript and description were read to confirm they explain concepts from scratch rather than assuming knowledge.</p></div>
+      <div class="box"><h3>Independent signals</h3><p>We looked at what learners recommend in r/n8n threads and course roundups.</p></div>
+    </div></div></section>
+  <section class="section alt"><div class="wrap two">
+    <div class="box"><h3>What we could not check</h3><p>YouTube does not let scrapers read the comment section, so the comments on each video were not read. The checks above are the substitute: live view and like counts, transcripts and community recommendations. Please skim the top comments yourself before sharing any video widely.</p></div>
+    <div class="box"><h3>Excluded after checking</h3><ul><li>A 3.5 hour self-hosting livestream with about 150K views but only 266 likes. The engagement was too weak to recommend as a main resource.</li></ul></div>
+  </div></section>
+  <section class="section"><div class="wrap"><h2>What stays free, and what may not</h2><p class="lead">Learning is free. Running things in production can have costs.</p>
+    <div class="box"><ul>
+      <li>All videos, n8n Academy, Make Academy and the official docs are free.</li>
+      <li>n8n Cloud is a free trial, not free forever. The self-hosted Community Edition is free software, but a VPS costs money (a laptop is free).</li>
+      <li>Make and Zapier have free plans with limits. AI model APIs (OpenAI and others) can cost money after free credits. Ollama is the free local alternative.</li>
+      <li>Many videos are from 2025. Menus may look slightly different today, but the concepts hold. The official docs are the tie-breaker.</li></ul></div></div></section>
+  <section class="section alt" id="log"><div class="wrap"><h2>Verification log</h2><p class="lead">Live checks were run on 2 October 2026. Counts change daily, so use them as a guide.</p>
+    <div class="tscroll"><table><thead><tr><th>Resource</th><th>Channel</th><th>Length</th><th>Views</th><th>Likes</th><th>How checked</th></tr></thead><tbody>${rows}</tbody></table></div></div></section>
+  <section class="section"><div class="wrap"><h2>Official sources used</h2>
+    <div class="src"><a href="https://learn.n8n.io/">n8n Academy</a><a href="https://docs.n8n.io/">n8n documentation</a><a href="https://docs.n8n.io/courses/">n8n text courses</a><a href="https://academy.make.com/bundles/make-basics">Make Academy</a><a href="https://n8n.io/workflows/">n8n workflow templates</a></div>
+    <div class="box" style="margin-top:26px"><h3>Keeping this directory current</h3><p>Videos get removed and menus change. If a link breaks, search the exact title plus the channel name. Re-check the Best picks every few months.</p></div></div></section>`;
+}
+
+/* ---------- certificate ---------- */
+const CERT_PRICE = '$2';
+const PAY_URL = '';   /* paste your Paystack, Flutterwave or Stripe payment link here */
+const CODE_SALT = 'automation-school:';
+const CODE_HASHES = ["8dcc50cb65d111f2e5e1c3e6eee311a559754daad054aed89d4502e556dcee9b", "dbca41cb842518595ad1f187f6514bf6a7846cfdc9874ee2ac1a67c96b937ae7", "ed96aa888c4b8fd101adb8ffe8b0ac1cbc7cb77a110377d158b0f64c9a304c3f", "0ab0605173ee4537e04124d95e349ceacb27664a561264405115f46092b3d52c", "23c203d389958e29373c7c3e334ef9f9a09619a3556c8017b9d1f63747eb7f0a", "b7ddd63c7a19ebf5ee79f8047530bdbe6e4779b9f1bcaab5544010534afb2ec6", "b943b62518657c505cf0b208338201c4c38129f7e1cb88df7fd590676603eac5", "0a697d13b93bfe6565bfa1dcc343c29b63448ab45774bd602cb044de9c840a3f", "d622e89912a92a96dafc29ed536bf6fe8f30299547d735226e3660bc6b012417", "28e6d42abd82a6885f775cd9b2b5e4ee23d3786bd4596d64fd58228ee43c5a0b", "c150930c823370280bd162164c378cde015a811e51c60c93d12664799106c9eb", "55b1048a41eba6f3cd1c7cf540bfc774dd9f99746b8ecd73dfcb604bc6316c0e", "7aa3d13b55a33a9c13c37883d33111d6a72959e03934718583cc6febb1f04565", "53bd3a29b9577a9d1c0f73525a832706cc20712b65d8d15d6811d52bff8c35d3", "289387d53ba93bb9a6f6412d4e936ea3b11e5936ef7f48e04f24f1c29af27788", "0416a6260fb3f0541763c2e23c66b36fb2e85d55879fc6577c25ef5ef80e0c8a", "998521b9a388321d702352cf7d2c772142249370ed4b8fb31e5fd7b54678d1a8", "95fb356de2491afcff00598865df7212e51030b898f5eedafc03d9910fcaa27f", "44992fca605257502b45e40c2ecdd3f36ddab7367ede357e5ec0bb3a02deee05", "6d9aad8d610b66ac3e3ff91203d7fb76e814b3773a8f5657e0e4378de4819054"];
+let certUnlocked = false, DL = null;
+try { if (window.claude && window.claude.use) window.claude.use('downloads').then(x => { DL = x; if (current === 'certificate') render(undefined, true); }).catch(() => {}); } catch(e){}
+const normCode = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function sha256hex(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function codeOk(code){ try { const n = normCode(code); if (!n) return false; return CODE_HASHES.includes(await sha256hex(CODE_SALT + n)); } catch(e){ return false; } }
+async function verifyStored(){ certUnlocked = await codeOk(store.c.code); }
+verifyStored().then(() => { if (current === 'certificate') render(undefined, true); });
+const certEligible = () => MODS.length > 0 && doneModules() === MODS.length;
+const cleanName = v => String(v || '').replace(/\s+/g, ' ').trim();
+function nameProblem(v){
+  const n = cleanName(v);
+  if (n.length > 60) return 'Please keep your name under 60 characters.';
+  if (!/^[\p{L}][\p{L}'’.\-]*(?: [\p{L}][\p{L}'’.\-]*)+$/u.test(n)) return 'Enter your full name, first and last, using letters only.';
+  return '';
+}
+const modLabel = m => (m.id === 'B' ? 'Bonus: ' : 'Module ' + m.id + ': ') + m.title;
+function totalLessons(){ return MODS.reduce((a, m) => a + courseProgress(m).total, 0); }
+
+function wrapText(g, text, maxW){
+  const words = text.split(' '), lines = []; let line = '';
+  words.forEach(w => { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+  if (line) lines.push(line); return lines;
+}
+function spaced(g, text, cx, y, sp){
+  const chars = [...text]; const w = chars.reduce((a, c) => a + g.measureText(c).width + sp, -sp);
+  let x = cx - w / 2; g.textAlign = 'left'; chars.forEach(c => { g.fillText(c, x, y); x += g.measureText(c).width + sp; }); g.textAlign = 'center';
+}
+function sharpCert(name, iso){
+  const W = 1600, H = 1131, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const FF = '"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  g.textBaseline = 'alphabetic'; g.textAlign = 'center';
+  g.fillStyle = '#131720'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#FEFBF5'; g.fillRect(22, 22, W - 44, H - 44);
+  g.strokeStyle = '#4478E2'; g.lineWidth = 3; g.strokeRect(46, 46, W - 92, H - 92);
+  g.fillStyle = '#4333AC'; [[46,46],[W-46,46],[46,H-46],[W-46,H-46]].forEach(p => g.fillRect(p[0] - 9, p[1] - 9, 18, 18));
+  /* logo mark */
+  const lx = W / 2 - 36, ly = 100, gr = g.createLinearGradient(lx, ly, lx + 72, ly + 72); gr.addColorStop(0, '#4333AC'); gr.addColorStop(.6, '#5C44E8'); gr.addColorStop(1, '#4478E2');
+  g.fillStyle = gr; g.beginPath(); g.roundRect ? g.roundRect(lx, ly, 72, 72, 18) : g.rect(lx, ly, 72, 72); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(lx + 20, ly + 24); g.lineTo(lx + 38, ly + 38); g.lineTo(lx + 54, ly + 24); g.moveTo(lx + 38, ly + 38); g.lineTo(lx + 38, ly + 56); g.stroke();
+  g.fillStyle = '#fff'; [[20,24],[54,24],[38,56]].forEach(p => { g.beginPath(); g.arc(lx + p[0], ly + p[1], 6, 0, 7); g.fill(); });
+  g.fillStyle = '#4333AC'; g.font = '800 40px ' + FF; g.fillText('automation school', W / 2, 218);
+  g.fillStyle = '#131720'; g.font = '700 30px ' + FF; spaced(g, 'CERTIFICATE OF COMPLETION', W / 2, 320, 9);
+  g.fillStyle = '#6B5B76'; g.font = '500 26px ' + FF; g.fillText('This certifies that', W / 2, 410);
+  let size = 100; g.font = '800 ' + size + 'px ' + FF; while (g.measureText(name).width > 1180 && size > 36) { size -= 4; g.font = '800 ' + size + 'px ' + FF; }
+  g.fillStyle = '#131720'; g.fillText(name, W / 2, 530);
+  g.strokeStyle = '#4478E2'; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 500, 566); g.lineTo(W / 2 + 500, 566); g.stroke();
+  g.fillStyle = '#3B2A47'; g.font = '500 28px ' + FF;
+  wrapText(g, 'has completed all ' + MODS.length + ' modules and ' + totalLessons() + ' lessons of the free AI automation course at Automation School, from first workflow to production.', 1100)
+    .forEach((l, i) => g.fillText(l, W / 2, 650 + i * 44));
+  /* seal */
+  const sg = g.createLinearGradient(W / 2 - 64, 790, W / 2 + 64, 918); sg.addColorStop(0, '#4333AC'); sg.addColorStop(1, '#4478E2');
+  g.fillStyle = sg; g.beginPath(); g.arc(W / 2, 854, 64, 0, 7); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 8; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(W / 2 - 26, 856); g.lineTo(W / 2 - 6, 878); g.lineTo(W / 2 + 28, 832); g.stroke();
+  /* date and issuer */
+  const d = new Date(iso + 'T00:00:00'); const ds = isNaN(d) ? iso : d.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  g.fillStyle = '#131720'; g.font = '700 30px ' + FF; g.fillText(ds, 330, 870); g.fillText('Automation School', W - 330, 870);
+  g.strokeStyle = '#131720'; g.lineWidth = 2; [[330], [W - 330]].forEach(p => { g.beginPath(); g.moveTo(p[0] - 170, 890); g.lineTo(p[0] + 170, 890); g.stroke(); });
+  g.fillStyle = '#6B5B76'; g.font = '500 20px ' + FF; g.fillText('Date of completion', 330, 924); g.fillText('Issued by', W - 330, 924);
+  g.font = '500 17px ' + FF; g.fillText('Progress is recorded by the learner on this site. Automation School is a free guide to third party courses.', W / 2, 1040);
+  return c;
+}
+function blurredOf(src){
+  const sm = document.createElement('canvas'); sm.width = 28; sm.height = Math.round(28 * src.height / src.width);
+  const a = sm.getContext('2d'); a.imageSmoothingEnabled = true; a.imageSmoothingQuality = 'high'; a.drawImage(src, 0, 0, sm.width, sm.height);
+  const o = document.createElement('canvas'); o.width = src.width / 2; o.height = src.height / 2;
+  const b = o.getContext('2d'); b.imageSmoothingEnabled = true; b.imageSmoothingQuality = 'high'; b.drawImage(sm, 0, 0, o.width, o.height);
+  return o;
+}
+async function drawCert(){
+  if (!$('#certimg') || !store.c.gen) return;
+  try { await Promise.all(['800 80px','700 28px','500 28px'].map(f => document.fonts.load(f + ' "Plus Jakarta Sans"'))); } catch(e){}
+  const el = $('#certimg'); if (!el || current !== 'certificate') return;
+  const sharp = sharpCert(store.c.name, store.c.date);
+  /* the sharp pixels only reach the page after a valid unlock code; until then the page only ever holds the blurred copy */
+  el.src = certUnlocked ? sharp.toDataURL('image/png') : blurredOf(sharp).toDataURL('image/jpeg', .8);
+}
+function pageCertificate(){
+  const total = MODS.length, done = doneModules(), pct = Math.round(done / total * 100);
+  if (!certEligible()) {
+    const left = MODS.filter(m => !moduleComplete(m));
+    return `<section class="cert-page"><div class="wrap cwrap"><div class="cbox lockbox"><div class="clock">${svgIcon('lock')}</div>
+      <h1>Certificate locked</h1><p class="csub">Finish every module to unlock your certificate. You have completed ${done} of ${total}.</p>
+      <div class="ctrack" aria-hidden="true"><div class="cfill" style="width:${pct}%"></div></div>
+      <h2>Still to do</h2><ul class="cleft">${left.map(m => `<li>${moduleState(m) === 'locked' ? `<span>${esc(modLabel(m))}</span>` : `<a href="#course-${m.id}" data-course="${m.id}">${esc(modLabel(m))}</a>`}</li>`).join('')}</ul>
+      <a class="pill" href="#learn" data-go="learn">Back to the roadmap</a></div></div></section>`;
+  }
+  if (!store.c.gen) {
+    return `<section class="cert-page"><div class="wrap cwrap"><div class="cbox"><h1>You finished the course</h1>
+      <p class="csub">Enter your full name to generate your certificate of completion.</p>
+      <form id="cgen" novalidate><label for="cname">Full name as it should appear on the certificate</label>
+        <input id="cname" class="cinput" name="name" autocomplete="name" maxlength="80" value="${esc(store.c.name)}" required>
+        <p class="chint">Check the spelling. It is printed exactly as you type it.</p><p class="cerr" id="cerr" role="alert"></p>
+        <button class="pill lg" type="submit">Generate certificate</button></form></div></div></section>`;
+  }
+  const first = esc(store.c.name.split(' ')[0]);
+  if (certUnlocked) {
+    return `<section class="cert-page"><div class="wrap cwrap"><h1 class="cert-h">Congratulations, ${first}</h1>
+      <div class="cstage"><img id="certimg" class="cimg" width="1600" height="1131" alt="Certificate of completion for ${esc(store.c.name)}"></div>
+      <div class="cbox"><div class="cacts">${DL ? `<button class="pill lg" type="button" id="cdl">Download certificate</button>` : ''}<a class="pill ghost" href="#learn" data-go="learn">Back to the roadmap</a></div>
+      <p class="chint">${DL ? 'The download is a PNG image.' : 'Right click or press and hold the certificate to save the image.'}</p></div></div></section>`;
+  }
+  return `<section class="cert-page"><div class="wrap cwrap"><h1 class="cert-h">Your certificate is ready, ${first}</h1>
+    <div class="cstage"><img id="certimg" class="cimg blur" width="1600" height="1131" alt="Your certificate, blurred until it is unlocked"><span class="cbadge" aria-hidden="true">${svgIcon('lock')}</span></div>
+    <div class="cbox unlock"><h2>Unlock your certificate</h2>
+      <p class="csub">The course is free. The certificate is an optional extra that costs ${CERT_PRICE}. After you pay, enter the unlock code you are given to reveal and save it.</p>
+      ${PAY_URL ? `<a class="pill lg" href="${esc(PAY_URL)}">Pay ${CERT_PRICE}</a>` : `<button class="pill lg" type="button" disabled>Pay ${CERT_PRICE}</button><p class="chint">Payments are not switched on yet. Please check back soon.</p>`}
+      <form id="cunlock" novalidate><label for="ccode">Already paid? Enter your unlock code</label>
+        <div class="cinline"><input id="ccode" class="cinput" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AS-XXXXX-XXXXX"><button class="pill" type="submit">Unlock</button></div>
+        <p class="cerr" id="ccerr" role="alert"></p></form>
+      <button class="linkbtn" id="cedit" type="button">Wrong name? Change it</button></div></div></section>`;
+}
+document.addEventListener('submit', async e => {
+  const g = e.target.closest && e.target.closest('#cgen');
+  if (g) {
+    e.preventDefault(); const v = g.elements.name.value, p = nameProblem(v), er = $('#cerr');
+    if (p) { er.textContent = p; return; }
+    if (!certEligible()) return;
+    store.c.name = cleanName(v); store.c.gen = true; store.c.date = new Date().toISOString().slice(0, 10); save(); render(); return;
+  }
+  const u = e.target.closest && e.target.closest('#cunlock');
+  if (u) {
+    e.preventDefault(); const er = $('#ccerr'), code = u.elements.code.value;
+    if (!(window.crypto && crypto.subtle)) { er.textContent = 'Unlocking is not supported in this browser. Please try another one.'; return; }
+    if (await codeOk(code)) { store.c.code = normCode(code); save(); certUnlocked = true; render(); }
+    else er.textContent = 'That code does not match. Check it and try again.';
+  }
+});
+document.addEventListener('click', async e => {
+  if (e.target.closest && e.target.closest('#cedit')) { store.c.gen = false; save(); render(undefined, true); return; }
+  if (e.target.closest && e.target.closest('#cdl')) {
+    if (!certUnlocked || !DL) return;
+    const slug = store.c.name.normalize('NFD').replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'learner';
+    sharpCert(store.c.name, store.c.date).toBlob(b => { if (b) DL.save({filename: 'automation-school-certificate-' + slug + '.png', data: b}).catch(() => {}); }, 'image/png');
+  }
+});
+
+/* ---------- render and routing ---------- */
+const PAGES = {home:pageHome, learn:pageLearn, course:pageCourse, plan:pageWeeks, projects:pageProjects, sources:pageSources, certificate:pageCertificate};
+let cur = {mod:null, lesson:null};
+const sig = () => current === 'course' ? 'course-' + cur.mod + (cur.lesson === null ? '' : '-' + cur.lesson) : current;
+function setHash(){ try { if (location.hash !== '#' + sig()) location.hash = sig(); } catch(e){} }
+function render(anchor, keepScroll){
+  const y = window.scrollY;
+  const body = PAGES[current]();
+  $('#app').innerHTML = header() + `<main>${body}</main>` + (current === 'course' && cur.lesson !== null ? footerSimple() : footer());
+  document.title = 'Automation School';
+  if (current==='home') setPillar(0);
+  if (current==='learn') { drawRoad(); }
+  if (current==='certificate') drawCert();
+  const target = anchor && document.getElementById(anchor);
+  if (target) target.scrollIntoView({block:'start'}); else window.scrollTo(0, keepScroll ? y : 0);
+}
+function go(route, anchor){
+  if (!PAGES[route] || route==='course') route = 'home';
+  current = route; setHash(); render(anchor);
+}
+function goCourse(id, lesson){
+  if(!requireAccess(String(id)))return;
+  cur = {mod:String(id), lesson: (lesson === undefined || lesson === null) ? null : lesson};
+  current = 'course';
+  if (cur.lesson !== null) { store.t[cur.mod] = Date.now(); save(); }
+  setHash(); render();
+}
+function applyHash(h){
+  if (h === sig()) return false;
+  if (PAGES[h] && h !== 'course') { current = h; return true; }
+  const m = /^course-([0-9]+|B)(?:-(\d+))?$/.exec(h);
+  if (m && MODS.some(x => x.id === m[1])) { if(!requireAccess(m[1]))return false; cur = {mod:m[1], lesson: m[2] === undefined ? null : +m[2]}; current = 'course'; return true; }
+  return false;
+}
+window.addEventListener('hashchange', () => { let h = ''; try { h = location.hash.slice(1); } catch(e){} if (applyHash(h)) render(); });
+
+/* pillars */
+function setPillar(i){
+  const p = PILLARS[i]; if (!p) return;
+  const names = p.mods.map(k => MODS[k].id==='B' ? 'Bonus' : 'Module '+MODS[k].id);
+  const label = names.length>1 ? names[0].replace('Module ','Modules ') + ' to ' + names[names.length-1].replace('Module ','') : names[0];
+  const card = $('#pcard'); if (!card) return;
+  card.innerHTML = `${svgIcon(p.icon,'ico')}<p>${esc(p.text)}</p><div class="mods">${esc(label)}</div>`;
+  document.querySelectorAll('[data-pillar]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.pillar===i)));
+}
+
+/* winding dashed road between module cards */
+function drawRoad(){
+  const wrap = $('#roadwrap'), svg = $('#pathsvg'), grid = $('#mgrid');
+  if (!wrap || !svg || !grid) return;
+  const W = wrap.clientWidth, H = wrap.clientHeight, wr = wrap.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const pts = [...grid.querySelectorAll('[data-card]')].map(c => { const r = c.getBoundingClientRect(); return [r.left - wr.left + r.width/2, r.top - wr.top + r.height/2]; });
+  if (pts.length < 2) { svg.innerHTML=''; return; }
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i=1;i<pts.length;i++){
+    const [x0,y0]=pts[i-1], [x1,y1]=pts[i];
+    if (Math.abs(y1-y0) < 40) { const my=(y0+y1)/2; d += ` C${x0+(x1-x0)*.4} ${y0-60} ${x0+(x1-x0)*.6} ${y1+60} ${x1} ${y1}`; }
+    else { const dy=(y1-y0); d += ` C${x0} ${y0+dy*.55} ${x1} ${y1-dy*.55} ${x1} ${y1}`; }
+  }
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="#8A00B0" stroke-width="8" stroke-dasharray="40 25" stroke-linecap="round"/>`;
+}
+window.addEventListener('resize', () => { if (current==='learn') drawRoad(); });
+window.addEventListener('load', () => { if (current==='learn') drawRoad(); });
+try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (current==='learn') drawRoad(); }); } catch(e){}
+
+/* events */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const tg0 = t.closest('[data-toggle]');
+  document.querySelectorAll('.nav-group.open').forEach(g => { if (!tg0 || g !== tg0.parentElement) { g.classList.remove('open'); const b = g.querySelector('[data-toggle]'); if (b) b.setAttribute('aria-expanded', 'false'); } });
+  if (tg0) { const open = tg0.parentElement.classList.toggle('open'); tg0.setAttribute('aria-expanded', String(open)); return; }
+  const navTo = t.closest('[data-go]');
+  if (navTo) { e.preventDefault(); const nav=$('#nav'); if(nav) nav.classList.remove('open'); go(navTo.dataset.go, navTo.dataset.anchor); return; }
+  const co = t.closest('[data-course]');
+  if (co) { e.preventDefault(); goCourse(co.dataset.course, null); return; }
+  const ls = t.closest('[data-lesson]');
+  if (ls) { goCourse(cur.mod, +ls.dataset.lesson); return; }
+  const lc = t.closest('#lcomplete');
+  if (lc) { const k = lc.dataset.mod + ':' + lc.dataset.key; store.l[k] = !store.l[k]; store.t[lc.dataset.mod] = Date.now(); save(); render(undefined, true); return; }
+  if (t.closest('#openall')) { store.u = !store.u; save(); render(undefined, true); return; }
+  const st = t.closest('[data-star]');
+  if (st) { const form = st.closest('#fbform'), key = form.dataset.fb, n = +st.dataset.star; const f = store.f[key] || (store.f[key] = {r:0, a:'', b:''}); f.r = n; save();
+    form.querySelectorAll('[data-star]').forEach(b => { const on = +b.dataset.star <= n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); return; }
+  const pil = t.closest('[data-pillar]'); if (pil) { setPillar(+pil.dataset.pillar); return; }
+  if (t.closest('#burger')) { const nav=$('#nav'); const open = nav.classList.toggle('open'); $('#burger').setAttribute('aria-expanded', String(open)); return; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.nav-group.open').forEach(g => { g.classList.remove('open'); const b = g.querySelector('[data-toggle]'); if (b) b.setAttribute('aria-expanded', 'false'); }); });
+document.addEventListener('input', e => {
+  const ta = e.target.closest && e.target.closest('#fbform textarea'); if (!ta) return;
+  const form = ta.closest('#fbform'), key = form.dataset.fb; const f = store.f[key] || (store.f[key] = {r:0, a:'', b:''});
+  f[ta.name] = ta.value; save();
+});
+document.addEventListener('submit', e => {
+  const form = e.target.closest && e.target.closest('#fbform'); if (!form) return;
+  e.preventDefault();
+  const key = form.dataset.fb; const f = store.f[key] || (store.f[key] = {r:0, a:'', b:''});
+  f.a = form.elements.a.value; f.b = form.elements.b.value; save();
+  const msg = $('#fbmsg'); if (msg) msg.textContent = 'Thank you. Your feedback is saved with your account.';
+});
+document.addEventListener('mouseover', e => { const pil = e.target.closest && e.target.closest('[data-pillar]'); if (pil) setPillar(+pil.dataset.pillar); });
+document.addEventListener('change', e => {
+  const w = e.target.closest && e.target.closest('[data-week]');
+  if (w) { store.w[w.dataset.week] = w.checked; save(); w.closest('.wcard').classList.toggle('done', w.checked); const s=$('#weeksum'); if (s) s.innerHTML = `<b>${DATA.calendar.filter(x=>store.w[x.wk]).length}</b> of ${DATA.calendar.length} weeks done`; return; }
+  const p = e.target.closest && e.target.closest('[data-proj]');
+  if (p) { store.p[p.dataset.proj] = p.checked; save(); p.closest('.proj').classList.toggle('done', p.checked); const s=$('#projsum'); if (s) s.innerHTML = `<b>${DATA.projects.filter((x,i)=>store.p[i]).length}</b> of ${DATA.projects.length} projects done`; }
+});
+
+document.getElementById('school-account').onclick=async()=>{
+  if(!access.user){requireAccess(null);return;}
+  await access.pending;
+  const {error}=await access.client.auth.signOut();
+  if(error)document.getElementById('school-sync').textContent='Could not sign out. Please try again.';
+};
+configureSchool();
+/* boot */
+(function(){ let h = ''; try { h = location.hash.slice(1); } catch(e){} applyHash(h); render(); })();
+/* Any other YouTube link opens in a player on this page */
+const vbox = document.createElement('dialog');
+vbox.className = 'vbox';
+vbox.setAttribute('aria-label', 'Video player');
+vbox.addEventListener('close', () => { vbox.innerHTML = ''; });
+vbox.addEventListener('click', e => { if (e.target === vbox || e.target.closest('.vclose')) vbox.close(); });
+document.body.appendChild(vbox);
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a || a.closest('.vbox') || !vbox.showModal) return;
+  const src = embedSrc(a.href);
+  if (!src) return;
+  e.preventDefault();
+  vbox.innerHTML = `<div class="vbar"><span></span><button type="button" class="vclose">Close</button></div><div class="vframe"><iframe sandbox="allow-scripts allow-same-origin allow-presentation" src="${esc(src)}&autoplay=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+  vbox.showModal();
+});
+</script>
+
+</body></html>
