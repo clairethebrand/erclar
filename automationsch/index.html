@@ -520,7 +520,7 @@ let store = {l:{}, w:{}, p:{}, t:{}, f:{}, u:false, c:{name:'', gen:false, date:
 const access = {client:null, user:null, ready:false, target:null, pending:Promise.resolve(), epoch:0};
 const blankProgress = () => ({l:{},w:{},p:{},t:{},f:{},u:false,c:{name:'',gen:false,date:'',code:''}});
 const accessDialog=document.createElement('dialog');
-accessDialog.innerHTML='<form id="school-signin"><h2>Sign in to start a module</h2><p>Your lesson progress follows your account.</p><label>Email address <input type="email" name="email" autocomplete="email" required></label><button class="pill" type="submit">Email me a sign-in link</button><button type="button" class="pill ghost" id="school-close">Close</button><p role="status" id="school-auth-status"></p><a id="school-legacy" href="https://clairethebrand.github.io/automation-school/">Open the existing course</a></form>';
+accessDialog.innerHTML='<form id="school-signin"><h2>Sign in to start a module</h2><p>Your lesson progress follows your account.</p><button class="pill" type="submit">Continue with GitHub</button><button type="button" class="pill ghost" id="school-close">Close</button><p role="status" id="school-auth-status"></p><a id="school-legacy" href="https://clairethebrand.github.io/automation-school/">Open the existing course</a></form>';
 document.body.append(accessDialog);
 accessDialog.querySelector('#school-close').onclick=()=>accessDialog.close();
 accessDialog.querySelector('form').onsubmit=async event=>{
@@ -529,11 +529,11 @@ accessDialog.querySelector('form').onsubmit=async event=>{
   const form=event.currentTarget, button=form.querySelector('[type=submit]');
   button.disabled=true;
   const redirect=new URL(location.pathname,location.origin);
-  if(access.target)redirect.searchParams.set('module',access.target);
+  if(access.target)sessionStorage.setItem('erclar-school-resume',access.target);
   try {
-    const {error}=await access.client.auth.signInWithOtp({email:new FormData(form).get('email'),options:{emailRedirectTo:redirect.href}});
-    authStatus(error?'Could not send a link. Please try again.':'Check your inbox for your sign-in link.');
-  }catch{authStatus('Could not send a link. Please try again.');}
+    const {error}=await access.client.auth.signInWithOAuth({provider:'github',options:{redirectTo:redirect.href}});
+    if(error)authStatus('GitHub sign-in could not start. Please try again.');
+  }catch{authStatus('GitHub sign-in could not start. Please try again.');}
   finally{button.disabled=false;}
 };
 const authStatus=message=>accessDialog.querySelector('#school-auth-status').textContent=message;
@@ -560,7 +560,8 @@ async function loadSchoolAccount(session){
   access.ready=true;
   if(id&&accessDialog.open)accessDialog.close();
   render(undefined,true);
-  const incoming=new URL(location.href).searchParams.get('module');
+  const incoming=sessionStorage.getItem('erclar-school-resume');
+  if(id)sessionStorage.removeItem('erclar-school-resume');
   const target=incoming||access.target;
   if(id&&target&&MODS.some(module=>module.id===target))goCourse(target,null);
   document.getElementById('school-account').textContent=id?'Sign out':'Sign in';
@@ -570,7 +571,8 @@ async function configureSchool(){
     const config=window.ERCLAR_SCHOOL;
     if(!config?.url||!config?.key)return;
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-    access.client=createClient(config.url,config.key);
+    access.client=createClient(config.url,config.key,{auth:{flowType:'pkce'}});
+    if(accessDialog.open)requireAccess(access.target);
     access.client.auth.onAuthStateChange((_event, session)=>{setTimeout(()=>loadSchoolAccount(session).catch(()=>authStatus('Unable to load progress. Please reload.')),0);});
   }catch{authStatus('Sign-in could not load. Please reload to try again.');}
 }
